@@ -1,15 +1,18 @@
 {%- props
-    ## 'default'|'sm'|'lg' The avatar size.
-    size = 'default'
+    ## string The name of the person.
+    name,
+    ## ?string The URL of the portrait.
+    src = null,
+    ## 'sm'|'md'|'lg'|'xl' The size.
+    size = 'md',
+    ## ?string Shows a dot: `online` or `offline`.
+    status = null
 -%}
-
-<span
-    data-slot="avatar"
-    data-size="{{ size }}"
-    {{ attributes.defaults({
-        class: 'size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6 after:border-border group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:mix-blend-darken dark:after:mix-blend-lighten'|tailwind_classes,
-    }) }}
->
-    {##- The avatar content, typically an image or `Avatar:Fallback`. -#}
-    {%- block content %}{% endblock -%}
+{%- set sizes = {sm: 'size-7 text-xs', md: 'size-9 text-sm', lg: 'size-12 text-base', xl: 'size-16 text-xl'} -%}
+{%- set initials = name|trim|split(' ')|slice(0, 2)|map(part => part|first|upper)|join -%}
+<span data-slot="avatar" {{ attributes.defaults({class: ('relative inline-grid shrink-0 place-items-center rounded-full border border-border bg-muted font-medium ' ~ sizes[size])|tailwind_classes, role: 'img', 'aria-label': name ~ (status ? ', ' ~ status : '')}) }}>
+    <span class="grid size-full place-items-center overflow-hidden rounded-full">
+        {%- if src %}<img src="{{ src }}" alt="" class="size-full object-cover" loading="lazy" decoding="async">{% else %}{{ initials }}{% endif -%}
+    </span>
+    {% if status %}<span class="absolute right-0 bottom-0 size-1/4 min-h-2 min-w-2 rounded-full ring-2 ring-background {{ status == 'online' ? 'bg-success' : 'bg-input' }}"></span>{% endif %}
 </span>
