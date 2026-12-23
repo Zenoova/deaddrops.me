@@ -47,8 +47,12 @@
             </ul>
         {% endif %}
 
-        <details class="rounded-xl border p-4 text-sm">
-            <summary class="cursor-pointer font-medium">Rename or delete</summary>
+        <twig:Collapsible class="rounded-xl border p-4 text-sm">
+            <twig:Collapsible:Trigger class="group/trigger flex w-full items-center justify-between gap-4 font-medium">
+                Rename or delete
+                <twig:ux:icon name="lucide:chevron-down" class="size-4 text-muted-foreground transition group-data-[state=open]/trigger:rotate-180" />
+            </twig:Collapsible:Trigger>
+            <twig:Collapsible:Content>
             <div class="mt-4 flex flex-col gap-4">
                 {{ form_start(rename, {action: path('app_list_show', {id: list.id}), attr: {class: 'flex items-end gap-2', novalidate: 'novalidate'}}) }}
                     <div class="flex-1"><twig:FormField :field="rename.name" /></div>
@@ -60,6 +64,7 @@
                     <twig:Button variant="danger" size="sm" type="submit" class="w-full"><twig:ux:icon name="lucide:trash-2" /> Delete the list</twig:Button>
                 </form>
             </div>
-        </details>
+            </twig:Collapsible:Content>
+        </twig:Collapsible>
     </div>
 {% endblock %}
