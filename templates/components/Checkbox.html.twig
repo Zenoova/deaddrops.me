@@ -1,15 +1,33 @@
-<div
-    data-slot="checkbox"
-    class="group relative grid size-4 shrink-0 grid-cols-1 group-has-disabled/field:opacity-50"
->
-    <input
-        type="checkbox"
-        {{ attributes.defaults({class: 'peer col-start-1 row-start-1 appearance-none size-4 rounded-[4px] border border-input bg-transparent transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 checked:border-primary checked:bg-primary dark:checked:border-primary dark:checked:bg-primary disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 forced-colors:appearance-auto'|tailwind_classes}) }}
-    />
-    <span
-        data-slot="checkbox-indicator"
-        class="pointer-events-none col-start-1 row-start-1 flex items-center justify-center text-primary-foreground opacity-0 transition-none group-has-checked:opacity-100 group-has-disabled:text-primary-foreground/50"
-    >
-        <twig:ux:icon name="lucide:check" class="size-3.5" />
+{%- props
+    ## ?string The label next to the box.
+    label = null,
+    ## ?string A second line under the label.
+    description = null,
+    ## ?string The id of the control. Built from the name when omitted.
+    id = null,
+    ## boolean Whether the box shows a dash, for a partly selected group.
+    indeterminate = false
+-%}
+{%- set controlName = attributes.render('name') -%}
+{%- set controlId = id ?: 'check-' ~ (controlName ?: label|default('box'))|lower|replace({' ': '-', '[': '-', ']': ''}) -%}
+<div data-slot="checkbox" {{ attributes.nested('field').defaults({class: 'inline-flex min-w-0 items-start'|tailwind_classes}) }}>
+    <span class="relative grid size-11 shrink-0 place-items-center">
+        <input
+            type="checkbox"
+            id="{{ controlId }}"
+            {% if controlName %}name="{{ controlName }}"{% endif %}
+            {% if indeterminate %}data-controller="checkbox" data-indeterminate{% endif %}
+            {{ attributes.defaults({class: 'peer size-[18px] cursor-pointer appearance-none rounded-[5px] border border-input bg-card transition-[background-color,border-color,scale] duration-150 hover:border-muted-foreground checked:border-foreground checked:bg-foreground indeterminate:border-foreground indeterminate:bg-foreground active:scale-95 disabled:cursor-not-allowed disabled:opacity-50'|tailwind_classes}) }}
+        >
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="pointer-events-none absolute size-[18px] text-background opacity-0 peer-checked:opacity-100 peer-indeterminate:hidden peer-checked:[&>path]:[stroke-dashoffset:0]">
+            <path d="M4.5 9.5l3 3 6-7" stroke-dasharray="14" class="[stroke-dashoffset:14] transition-[stroke-dashoffset] duration-200 ease-enter"/>
+        </svg>
+        <span aria-hidden="true" class="pointer-events-none absolute hidden h-0.5 w-2.5 rounded-full bg-background peer-indeterminate:block"></span>
     </span>
+    {% if label or description %}
+        <span class="grid min-w-0 gap-0.5 pt-3">
+            {% if label %}<label for="{{ controlId }}" class="cursor-pointer text-sm font-medium leading-[1.4]">{{ label }}</label>{% endif %}
+            {% if description %}<span class="text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+        </span>
+    {% endif %}
 </div>
