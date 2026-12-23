@@ -1,27 +1,36 @@
 {%- props
-    ## string Unique identifier used to generate the internal DropdownMenu IDs.
-    id,
-    ## boolean Whether the menu is open on initial render.
-    open = false,
-    ## 'top'|'right'|'bottom'|'left' Which side of the trigger the menu appears on.
-    side = 'bottom',
-    ## 'start'|'center'|'end' Alignment of the menu along the cross axis.
+    ## string The label of the button.
+    label,
+    ## array The entries, as `{label, value?, icon?, url?, disabled?, destructive?, separatorBefore?}`.
+    items,
+    ## ?string An icon shown before the label.
+    icon = null,
+    ## 'start'|'end' The edge of the button the menu aligns with.
     align = 'start'
 -%}
-{%- do provide('dropdownMenu.open', open) -%}
-{%- do provide('dropdownMenu.side', side) -%}
-{%- do provide('dropdownMenu.align', align) -%}
-{%- do provide('dropdownMenu.triggerId', 'dropdown-menu-' ~ id ~ '-trigger') -%}
-{%- do provide('dropdownMenu.contentId', 'dropdown-menu-' ~ id ~ '-content') -%}
-<div
-    data-slot="dropdown-menu"
-    data-state="{{ open ? 'open' : 'closed' }}"
-    data-dropdown-menu-open-value="{{ open ? 'true' : 'false' }}"
-    {{ attributes.defaults({
-        class: 'group/dropdown-menu relative inline-block'|tailwind_classes,
-        'data-controller': 'dropdown-menu',
-    }) }}
->
-    {##- A `DropdownMenu:Trigger` and a `DropdownMenu:Content`. -#}
-    {%- block content %}{% endblock -%}
+<div data-slot="dropdown-menu" data-dropdown-menu-align-value="{{ align }}" {{ attributes.defaults({class: 'inline-block'|tailwind_classes, 'data-controller': 'dropdown-menu'}) }}>
+    <button type="button" aria-haspopup="menu" aria-expanded="false" class="group/menu inline-flex min-h-9 max-w-full cursor-pointer items-center gap-2 rounded-control border border-border bg-card px-3 text-sm font-medium hover:bg-muted aria-expanded:bg-muted" data-dropdown-menu-target="trigger" data-action="keydown.down->dropdown-menu#openFromKeys">
+        {% if icon %}<twig:ux:icon name="{{ icon }}" class="size-4" />{% endif %}
+        <span class="truncate">{{ label }}</span>
+        <twig:ux:icon name="lucide:chevron-down" class="size-4 text-muted-foreground transition-transform duration-200 group-aria-expanded/menu:rotate-180" />
+    </button>
+    <div popover="auto" role="menu" aria-label="{{ label }}" class="fixed inset-auto m-0 min-w-48 rounded-panel border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-overlay opacity-0 scale-[0.97] transition-[opacity,scale,overlay,display] transition-discrete duration-150 ease-enter open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-[0.97]" data-dropdown-menu-target="menu" data-action="toggle->dropdown-menu#toggled keydown->dropdown-menu#navigate">
+        {% for item in items %}
+            {% if item.separatorBefore|default(false) %}<div role="separator" class="my-1 h-px bg-border"></div>{% endif %}
+            {% set href = item.url|default(null) %}
+            {% set tag = href and href matches '~^(https?://|/|[#])~i' ? 'a' : 'button' %}
+            <{{ tag }}
+                {% if tag == 'a' %}href="{{ href }}"{% else %}type="button" {{ item.disabled|default(false) ? 'disabled' }}{% endif %}
+                role="menuitem"
+                tabindex="-1"
+                class="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-start outline-none hover:bg-muted focus:bg-muted disabled:cursor-not-allowed disabled:opacity-45 {{ item.destructive|default(false) ? 'text-destructive' }}"
+                data-dropdown-menu-target="item"
+                data-action="dropdown-menu#select"
+                data-dropdown-menu-value-param="{{ item.value|default(item.label) }}"
+            >
+                {% if item.icon|default %}<twig:ux:icon name="{{ item.icon }}" class="size-4 shrink-0" />{% endif %}
+                {{ item.label }}
+            </{{ tag }}>
+        {% endfor %}
+    </div>
 </div>
