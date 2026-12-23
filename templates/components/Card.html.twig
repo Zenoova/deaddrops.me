@@ -1,14 +1,27 @@
 {%- props
-    ## 'default'|'sm' Size variant of the card.
-    size = 'default'
+    ## string The title of the card.
+    title,
+    ## ?string A line under the title.
+    description = null,
+    ## ?string The URL of an image shown on top.
+    media = null,
+    ## ?string A short status next to the title.
+    status = null,
+    ## ?string A footer line.
+    meta = null
 -%}
-<div
-    data-slot="card"
-    data-size="{{ size }}"
-    {{ attributes.defaults({
-        class: 'group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl'|tailwind_classes,
-    }) }}
->
-    {##- The card content, typically includes `Card:Header`, `Card:Content`, and/or `Card:Footer`. -#}
-    {%- block content %}{% endblock -%}
-</div>
+<article data-slot="card" {{ attributes.defaults({class: 'flex w-full min-w-0 flex-col overflow-hidden rounded-panel border border-border bg-card text-card-foreground'|tailwind_classes}) }}>
+    {% if media %}<img src="{{ media }}" alt="" class="aspect-video w-full object-cover" loading="lazy">{% endif %}
+    <div class="grid gap-2 p-5">
+        <div class="flex items-start justify-between gap-3">
+            <h3 class="m-0 text-base font-medium">{{ title }}</h3>
+            {% if status %}<span class="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-medium">{{ status }}</span>{% endif %}
+        </div>
+        {% if description %}<p class="m-0 text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+        <div class="empty:hidden">
+            {##- The body of the card, for example buttons. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+        {% if meta %}<p class="m-0 text-xs text-muted-foreground">{{ meta }}</p>{% endif %}
+    </div>
+</article>
