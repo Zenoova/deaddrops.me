@@ -1,0 +1,14 @@
+{%- set _open = inject('collapsible.open', false) -%}
+<div
+    data-slot="collapsible-content"
+    data-collapsible-target="content"
+    data-state="{{ _open ? 'open' : 'closed' }}"
+    class="grid grid-rows-[0fr] transition-[grid-template-rows,visibility,opacity] duration-200 ease-cue data-[state=closed]:invisible data-[state=closed]:opacity-0 data-[state=open]:grid-rows-[1fr] motion-reduce:transition-none"
+>
+    <div class="min-h-0 overflow-hidden">
+        <div {{ attributes }}>
+            {##- The content shown when the collapsible is open. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+    </div>
+</div>

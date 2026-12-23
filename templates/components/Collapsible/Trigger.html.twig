@@ -1,0 +1,12 @@
+{%- set _open = inject('collapsible.open', false) -%}
+<button
+    type="button"
+    data-slot="collapsible-trigger"
+    data-collapsible-target="trigger"
+    data-state="{{ _open ? 'open' : 'closed' }}"
+    aria-expanded="{{ _open ? 'true' : 'false' }}"
+    {{ attributes.defaults({'data-action': 'collapsible#toggle'}) }}
+>
+    {##- The label of the button that opens and closes the content. -#}
+    {%- block content %}{% endblock -%}
+</button>

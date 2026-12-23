@@ -1,0 +1,14 @@
+{%- props
+    ## boolean Whether the collapsible is open at first render.
+    open = false
+-%}
+{%- do provide('collapsible.open', open) -%}
+<div
+    data-slot="collapsible"
+    data-state="{{ open ? 'open' : 'closed' }}"
+    data-collapsible-open-value="{{ open ? 'true' : 'false' }}"
+    {{ attributes.defaults({'data-controller': 'collapsible'}) }}
+>
+    {##- A `Collapsible:Trigger` and a `Collapsible:Content`. -#}
+    {%- block content %}{% endblock -%}
+</div>
