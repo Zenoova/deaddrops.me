@@ -12,14 +12,16 @@
     ## int The largest number of files.
     maxFiles = 5,
     ## ?int The largest size of one file, in bytes.
-    maxSize = null
+    maxSize = null,
+    ## ?string The id of the file input.
+    id = null
 -%}
 <div data-slot="file-dropzone" data-file-dropzone-max-files-value="{{ maxFiles }}" {% if maxSize %}data-file-dropzone-max-size-value="{{ maxSize }}"{% endif %} {{ attributes.defaults({class: 'grid w-full min-w-0 gap-3'|tailwind_classes, 'data-controller': 'file-dropzone'}) }}>
-    <label class="group/zone flex cursor-pointer flex-col items-center gap-1 rounded-[2.125rem] border border-dashed border-input bg-card px-5 py-8 text-center transition-colors hover:bg-muted has-focus-visible:ring-2 has-focus-visible:ring-ring data-[over]:border-foreground data-[over]:bg-muted" data-file-dropzone-target="zone" data-action="dragover->file-dropzone#over dragleave->file-dropzone#leave drop->file-dropzone#drop">
+    <label class="group/zone flex cursor-pointer flex-col items-center gap-1 rounded-[2.125rem] border border-dashed border-input bg-card px-5 py-4 text-center transition-colors hover:bg-muted has-focus-visible:ring-2 has-focus-visible:ring-ring data-[over]:border-foreground data-[over]:bg-muted" data-file-dropzone-target="zone" data-action="dragover->file-dropzone#over dragleave->file-dropzone#leave drop->file-dropzone#drop">
         <twig:ux:icon name="lucide:upload" class="mb-2 size-6 text-muted-foreground transition-transform duration-300 ease-spring group-data-[over]/zone:-translate-y-1" />
         <span class="text-sm font-medium">{{ label }}</span>
         <span class="text-xs text-muted-foreground">{{ description }}</span>
-        <input type="file" class="sr-only" {% if name %}name="{{ name }}{{ multiple ? '[]' }}"{% endif %} {% if accept %}accept="{{ accept }}"{% endif %} {{ multiple ? 'multiple' }} data-file-dropzone-target="input" data-action="change->file-dropzone#picked">
+        <input type="file" class="sr-only" {% if id %}id="{{ id }}"{% endif %} {% if name %}name="{{ name }}{{ multiple ? '[]' }}"{% endif %} {% if accept %}accept="{{ accept }}"{% endif %} {{ multiple ? 'multiple' }} data-file-dropzone-target="input" data-action="change->file-dropzone#picked">
     </label>
     <p class="text-xs text-destructive empty:hidden" role="alert" data-file-dropzone-target="error"></p>
     <ul class="grid gap-2" data-file-dropzone-target="list"></ul>
