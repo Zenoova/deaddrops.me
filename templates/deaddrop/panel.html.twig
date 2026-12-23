@@ -94,7 +94,7 @@
                     Logbook <span class="text-muted-foreground">· {{ report_count }} {{ report_count == 1 ? 'entry' : 'entries' }}{% if found_count %} · found {{ found_count }} {{ found_count == 1 ? 'time' : 'times' }}{% endif %}</span>
                 </h3>
                 {% if reports is not empty %}
-                    <ol class="flex flex-col gap-4">
+                    <ol class="flex flex-col gap-4" data-lightbox-group>
                         {% for report in reports %}
                             <li class="flex gap-3 text-sm">
                                 <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border {{ report.type.value == 'found' ? 'bg-foreground text-background border-foreground' : 'text-muted-foreground' }}" title="{{ report.type.description }}">
@@ -111,8 +111,8 @@
                                     </p>
                                     {% if report.comment %}<p class="break-words whitespace-pre-line text-muted-foreground">{{ report.comment }}</p>{% endif %}
                                     {% if report.photo %}
-                                        <a href="{{ path('app_deaddrop_image', {filename: report.photo}) }}" target="_blank" class="group mt-1.5 block w-32 overflow-hidden rounded-lg bg-muted" data-turbo="false"
-                                           data-photo-viewer-target="item" data-photo-group="logbook" data-photo-caption="Photo by {{ report.author ? '@' ~ report.author.username : 'a former member' }}" data-action="click->photo-viewer#open">
+                                        <a href="{{ path('app_deaddrop_image', {filename: report.photo}) }}" class="group mt-1.5 block w-32 overflow-hidden rounded-lg bg-muted" data-turbo="false"
+                                           data-lightbox="Photo by {{ report.author ? '@' ~ report.author.username : 'a former member' }}">
                                             <img src="{{ path('app_deaddrop_image', {filename: report.photo}) }}" alt="Photo by {{ report.author ? '@' ~ report.author.username : 'a former member' }}" loading="lazy" class="aspect-[4/3] size-full object-cover transition group-hover:scale-105">
                                         </a>
                                     {% endif %}
