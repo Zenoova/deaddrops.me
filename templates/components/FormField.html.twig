@@ -1,5 +1,5 @@
 {#
-    Renders a Symfony form field with the shadcn kit components.
+    Renders a Symfony form field with the oddwhy UI components.
     Usage: <twig:FormField :field="form.email" />
 #}
 {%- props
@@ -8,35 +8,34 @@
     label = null
 -%}
 {%- set vars = field.vars -%}
-{%- set invalid = not vars.valid -%}
 {%- set prefixes = vars.block_prefixes -%}
-{%- set input_attrs = vars.attr|merge({
-    id: vars.id,
-    name: vars.full_name ~ ((vars.multiple ?? false) ? '[]' : ''),
-    required: vars.required,
-    disabled: vars.disabled,
-    'aria-invalid': invalid ? 'true' : false,
-}) -%}
+{%- set title = label ?? vars.label ?? vars.name|humanize -%}
+{%- set hint = description ?? vars.help -%}
+{%- set messages = [] -%}
+{%- for violation in vars.errors -%}
+    {%- set messages = messages|merge([violation.message]) -%}
+{%- endfor -%}
+{%- set error = messages|join(' ') -%}
+{%- set input_attrs = vars.attr|merge({required: vars.required, disabled: vars.disabled}) -%}
 {%- do field.setRendered -%}
-<twig:Field data-invalid="{{ invalid ? 'true' : 'false' }}" {{ ...attributes }}>
-    <twig:Label for="{{ vars.id }}">{{ label ?? vars.label ?? vars.name|humanize }}</twig:Label>
-    {%- if 'textarea' in prefixes -%}
-        <twig:Textarea {{ ...input_attrs }}>{{ vars.value }}</twig:Textarea>
-    {%- elseif 'choice' in prefixes -%}
-        <twig:NativeSelect class="w-full" {{ ...input_attrs }}>
-            {%- if vars.placeholder is not none -%}
-                <twig:NativeSelect:Option value="">{{ vars.placeholder }}</twig:NativeSelect:Option>
-            {%- endif -%}
-            {%- for choice in vars.choices -%}
-                <twig:NativeSelect:Option value="{{ choice.value }}" selected="{{ choice.value == vars.value }}">{{ choice.label }}</twig:NativeSelect:Option>
-            {%- endfor -%}
-        </twig:NativeSelect>
-    {%- else -%}
-        {%- set type = 'password' in prefixes ? 'password' : ('email' in prefixes ? 'email' : ('file' in prefixes ? 'file' : ('number' in prefixes ? 'number' : ('date' in prefixes ? 'date' : 'text')))) -%}
-        <twig:Input type="{{ type }}" value="{{ type in ['password', 'file'] ? false : vars.value }}" {{ ...input_attrs }} />
-    {%- endif -%}
-    {%- if description or vars.help -%}
-        <twig:Field:Description>{{ description ?? vars.help }}</twig:Field:Description>
-    {%- endif -%}
-    <twig:Field:Error :errors="vars.errors" />
-</twig:Field>
+{%- if 'textarea' in prefixes -%}
+    <twig:Textarea id="{{ vars.id }}" name="{{ vars.full_name }}" label="{{ title }}" description="{{ hint }}" error="{{ error }}" value="{{ vars.value }}" {{ ...input_attrs }} />
+{%- elseif 'choice' in prefixes -%}
+    {%- set options = vars.placeholder is not none ? [{value: '', label: vars.placeholder}] : [] -%}
+    {%- for choice in vars.choices -%}
+        {%- set options = options|merge([{value: choice.value, label: choice.label|trans}]) -%}
+    {%- endfor -%}
+    {#- Like a native list, a required choice starts on its first option -#}
+    <twig:Select id="{{ vars.id }}" name="{{ vars.full_name }}" label="{{ title }}" description="{{ hint }}" error="{{ error }}" options="{{ options }}" value="{{ vars.value is same as('') and options is not empty ? (options|first).value : vars.value }}" :disabled="vars.disabled" />
+{%- elseif 'file' in prefixes -%}
+    <div class="grid min-w-0 gap-2">
+        <span class="text-sm font-medium">{{ title }}</span>
+        <twig:FileDropzone id="{{ vars.id }}" name="{{ vars.full_name }}" accept="{{ vars.attr.accept|default(null) }}" :multiple="false" label="Choose a picture" description="{{ hint ?: 'Drop it here or pick it on your device' }}" />
+        {% if error %}<span data-slot="field-error" role="alert" class="text-xs text-destructive">{{ error }}</span>{% endif %}
+    </div>
+{%- elseif 'password' in prefixes -%}
+    <twig:PasswordField id="{{ vars.id }}" name="{{ vars.full_name }}" label="{{ title }}" description="{{ hint }}" error="{{ error }}" {{ ...input_attrs }} />
+{%- else -%}
+    {%- set type = 'email' in prefixes ? 'email' : ('number' in prefixes ? 'number' : ('date' in prefixes ? 'date' : 'text')) -%}
+    <twig:Input type="{{ type }}" id="{{ vars.id }}" name="{{ vars.full_name }}" label="{{ title }}" description="{{ hint }}" error="{{ error }}" value="{{ vars.value }}" {{ ...input_attrs }} />
+{%- endif -%}
