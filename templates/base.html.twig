@@ -26,6 +26,8 @@
     </head>
     <body class="{% block body_class %}min-h-full bg-background text-foreground antialiased{% endblock %}">
         {% block body %}{% endblock %}
+        {# The image viewer of every page: links with data-lightbox open in it #}
+        <twig:Lightbox />
         {% if google_analytics_id %}{{ include('layout/_consent.html.twig') }}{% endif %}
     </body>
 </html>
