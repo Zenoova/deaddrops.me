@@ -1,23 +1,27 @@
-<footer class="border-t">
-    <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10 text-sm text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
-        <div class="flex max-w-sm flex-col gap-3">
-            {{ include('layout/_logo.html.twig') }}
-            <p>The world map of USB dead drops: hidden, offline and anonymous file sharing in public space. Go hunt them, share something, hide your own.</p>
+{%- set explore = [
+    {label: 'Map', url: path('app_home')},
+    {label: 'What is a dead drop?', url: path('app_about')},
+    {label: 'How to find & hide one', url: path('app_guide')},
+    {label: 'Dead drops by country', url: path('app_countries')},
+] -%}
+{%- set more = is_granted('ROLE_ADMIN') ? [{label: 'API', url: path('api_doc')}] : [] -%}
+{%- set more = more|merge([
+    {label: 'llms.txt', url: path('app_llms_txt')},
+    {label: 'Terms of use', url: path('app_terms')},
+    {label: 'Privacy policy', url: path('app_privacy')},
+]) -%}
+<twig:SiteFooter
+    tagline="The world map of USB dead drops: hidden, offline and anonymous file sharing in public space. Go hunt them, share something, hide your own."
+    columns="{{ [{title: 'Explore', links: explore}, {title: 'More', links: more}] }}"
+    :legal="false"
+>
+    <twig:block name="brand">
+        {{ include('layout/_logo.html.twig') }}
+    </twig:block>
+    {% if google_analytics_id %}
+        <div class="grid content-start gap-2 text-sm">
+            <p class="m-0 font-medium">Privacy</p>
+            <button type="button" data-analytics-consent-open class="text-left text-muted-foreground hover:text-foreground">Cookie settings</button>
         </div>
-        <nav class="grid grid-cols-2 gap-x-10 gap-y-2" aria-label="Footer">
-            <a href="{{ path('app_home') }}" class="hover:text-foreground">Map</a>
-            <a href="{{ path('app_about') }}" class="hover:text-foreground">What is a dead drop?</a>
-            <a href="{{ path('app_guide') }}" class="hover:text-foreground">How to find &amp; hide one</a>
-            <a href="{{ path('app_countries') }}" class="hover:text-foreground">Dead drops by country</a>
-            {% if is_granted('ROLE_ADMIN') %}
-                <a href="{{ path('api_doc') }}" class="hover:text-foreground">API</a>
-            {% endif %}
-            <a href="{{ path('app_llms_txt') }}" class="hover:text-foreground">llms.txt</a>
-            <a href="{{ path('app_terms') }}" class="hover:text-foreground">Terms of use</a>
-            <a href="{{ path('app_privacy') }}" class="hover:text-foreground">Privacy policy</a>
-            {% if google_analytics_id %}
-                <button type="button" data-analytics-consent-open class="text-left hover:text-foreground">Cookie settings</button>
-            {% endif %}
-        </nav>
-    </div>
-</footer>
+    {% endif %}
+</twig:SiteFooter>
