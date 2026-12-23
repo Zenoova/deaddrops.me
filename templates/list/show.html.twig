@@ -11,7 +11,7 @@
         <div class="flex items-center justify-between gap-2">
             <twig:DropdownMenu id="list-sort" side="bottom" align="start">
                 <twig:DropdownMenu:Trigger>
-                    <twig:Button variant="outline" size="sm" {{ ...dropdown_menu_trigger_attrs }}>
+                    <twig:Button variant="secondary" size="sm" {{ ...dropdown_menu_trigger_attrs }}>
                         <twig:ux:icon name="lucide:arrow-down-wide-narrow" />
                         {{ {name: 'Name', distance: 'Distance', found: 'Most found', recent: 'Newest'}[sort] ?? 'Recently added' }}
                     </twig:Button>
@@ -46,7 +46,7 @@
                         <span class="shrink-0">{{ ui.status_badge(drop.status) }}</span>
                         <form method="post" action="{{ path('app_list_remove', {id: list.id, deaddropId: drop.id} + keep + (sort ? {sort: sort} : {})) }}" data-turbo-frame="modal">
                             <input type="hidden" name="_token" value="{{ csrf_token('remove-from-list-' ~ list.id) }}">
-                            <twig:Button type="submit" variant="ghost" size="icon-sm" aria-label="Remove {{ drop.name }} from the list" title="Remove from the list"><twig:ux:icon name="lucide:x" /></twig:Button>
+                            <twig:Button variant="ghost" size="icon-sm" type="submit" aria-label="Remove {{ drop.name }} from the list" title="Remove from the list"><twig:ux:icon name="lucide:x" /></twig:Button>
                         </form>
                     </li>
                 {% endfor %}
@@ -59,11 +59,11 @@
                 {{ form_start(rename, {action: path('app_list_show', {id: list.id}), attr: {class: 'flex items-end gap-2', novalidate: 'novalidate'}}) }}
                     <div class="flex-1"><twig:FormField :field="rename.name" /></div>
                     {{ form_rest(rename) }}
-                    <twig:Button type="submit" variant="outline">Rename</twig:Button>
+                    <twig:Button variant="secondary" size="sm" type="submit">Rename</twig:Button>
                 {{ form_end(rename) }}
                 <form method="post" action="{{ path('app_list_delete', {id: list.id}) }}" data-turbo-frame="modal" data-turbo-confirm="Delete the list “{{ list.name }}”? The drops stay on the map.">
                     <input type="hidden" name="_token" value="{{ csrf_token('delete-list-' ~ list.id) }}">
-                    <twig:Button type="submit" variant="destructive" class="w-full"><twig:ux:icon name="lucide:trash-2" /> Delete the list</twig:Button>
+                    <twig:Button variant="danger" size="sm" type="submit" class="w-full"><twig:ux:icon name="lucide:trash-2" /> Delete the list</twig:Button>
                 </form>
             </div>
         </details>
