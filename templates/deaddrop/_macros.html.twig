@@ -1,6 +1,6 @@
 {% macro status_badge(status) %}
-    {%- set dot = {working: 'bg-foreground', unconfirmed: 'border border-foreground bg-transparent', dead: 'bg-muted-foreground/50'}[status.value] -%}
+    {%- set marker = {working: 'bg-foreground', unconfirmed: 'border border-foreground bg-transparent', dead: 'bg-muted-foreground/50'}[status.value] -%}
     <twig:Badge :outline="true" class="gap-1.5" title="{{ status.description }}">
-        <span class="inline-block size-2 rounded-full {{ dot }}"></span>{{ status.label }}
+        <span class="inline-block size-2 rounded-full {{ marker }}"></span>{{ status.label }}
     </twig:Badge>
 {% endmacro %}
