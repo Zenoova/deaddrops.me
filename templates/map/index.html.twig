@@ -81,7 +81,7 @@
                 <ul id="place-results" role="listbox" hidden data-place-search-target="results" class="absolute inset-x-0 top-full z-20 mt-1 max-h-80 overflow-y-auto rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg"></ul>
             </div>
 
-            <nav class="pointer-events-auto flex shrink-0 items-center gap-1 rounded-xl border bg-background/90 p-1 shadow-sm backdrop-blur sm:gap-2">
+            <nav class="pointer-events-auto flex shrink-0 items-center rounded-xl border bg-background/90 p-1 shadow-sm backdrop-blur sm:gap-2">
                 <twig:Button variant="ghost" size="icon" class="md:hidden" data-action="place-search#expand" aria-label="Search a city" title="Search a city">
                     <twig:ux:icon name="lucide:search" />
                 </twig:Button>
@@ -150,7 +150,7 @@
                 {% endif %}
                 <twig:ThemeSwitch label="Toggle dark mode" title="Toggle dark mode" class="size-9 min-h-9 min-w-9 rounded-control border-0 bg-transparent px-0" />
                 {% if app.user %}
-                    <twig:DropdownMenu label="Your account" align="end" trigger:id="user-menu-trigger" trigger:class="border-0 bg-transparent px-2" menu:class="w-56" :chevron="false">
+                    <twig:DropdownMenu label="Your account" align="end" trigger:id="user-menu-trigger" trigger:class="border-0 bg-transparent px-0 sm:px-2 max-sm:w-9 max-sm:justify-center" menu:class="w-56" :chevron="false">
                         <twig:block name="trigger">
                             <twig:Avatar name="{{ app.user.username }}" size="sm" />
                             <span class="hidden lg:inline">{{ app.user.username }}</span>
