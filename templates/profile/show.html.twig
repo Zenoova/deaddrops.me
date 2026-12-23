@@ -55,7 +55,7 @@
         <nav class="flex flex-col divide-y rounded-xl border text-sm">
             <a href="{{ path('app_lists') }}" data-turbo-frame="modal" class="flex items-center gap-3 px-4 py-3 hover:bg-muted">
                 <twig:ux:icon name="lucide:list" class="size-4" /> My lists
-                {% if not is_granted('PREMIUM') %}<twig:Badge variant="outline" class="ms-auto">Premium</twig:Badge>{% endif %}
+                {% if not is_granted('PREMIUM') %}<twig:Badge :outline="true" class="ms-auto">Premium</twig:Badge>{% endif %}
             </a>
             <a href="{{ path('app_forgot_password_request') }}" data-turbo-frame="modal" class="flex items-center gap-3 px-4 py-3 hover:bg-muted"><twig:ux:icon name="lucide:key-round" class="size-4" /> Change password</a>
             <a href="{{ logout_path('main') }}" data-turbo="false" class="flex items-center gap-3 px-4 py-3 hover:bg-muted"><twig:ux:icon name="lucide:log-out" class="size-4" /> Log out</a>
