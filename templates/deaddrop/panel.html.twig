@@ -5,9 +5,9 @@
     <header data-slot="sheet-header" data-deaddrop-panel="{{ deaddrop.id }}" data-deaddrop-title="{{ deaddrop.name }} — USB dead drop{{ country_name ? ' in ' ~ country_name }} — deaddrops.me" class="flex flex-col gap-0.5 p-4 gap-2 border-b pe-12">
         <div class="flex flex-wrap items-center gap-1.5">
             {{ ui.status_badge(deaddrop.status) }}
-            <twig:Badge variant="secondary">{{ deaddrop.type.label }}</twig:Badge>
-            {% if deaddrop.sizeMb %}<twig:Badge variant="secondary">{{ deaddrop.sizeMb|format_capacity }}</twig:Badge>{% endif %}
-            {% if deaddrop.paid %}<twig:Badge variant="outline"><twig:ux:icon name="lucide:coins" /> {{ deaddrop.tokenPrice }} tokens</twig:Badge>{% endif %}
+            <twig:Badge>{{ deaddrop.type.label }}</twig:Badge>
+            {% if deaddrop.sizeMb %}<twig:Badge>{{ deaddrop.sizeMb|format_capacity }}</twig:Badge>{% endif %}
+            {% if deaddrop.paid %}<twig:Badge :outline="true"><twig:ux:icon name="lucide:coins" /> {{ deaddrop.tokenPrice }} tokens</twig:Badge>{% endif %}
         </div>
         <h1 id="sheet-deaddrop-title" class="font-medium text-foreground text-lg leading-snug">{{ deaddrop.name }}</h1>
         <p id="sheet-deaddrop-description" class="text-sm text-muted-foreground">
@@ -58,7 +58,7 @@
                 </twig:Button>
                 <twig:Button variant="ghost" size="sm" as="a" class="col-span-2" href="{{ path('app_lists_add', {deaddrop: deaddrop.id}) }}" data-turbo-frame="modal">
                     <twig:ux:icon name="lucide:list-plus" /> Add to a list
-                    {% if not is_granted('PREMIUM') %}<twig:Badge variant="outline" class="ms-1 border-amber-500/50 text-amber-700 dark:text-amber-400">Premium</twig:Badge>{% endif %}
+                    {% if not is_granted('PREMIUM') %}<twig:Badge :outline="true" class="ms-1 border-amber-500/50 text-amber-700 dark:text-amber-400">Premium</twig:Badge>{% endif %}
                 </twig:Button>
             </div>
 
