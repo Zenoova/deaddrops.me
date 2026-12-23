@@ -68,10 +68,10 @@
             {% if deaddrop.images is not empty %}
                 <section class="flex flex-col gap-2">
                     <h3 class="text-sm font-medium">Pictures</h3>
-                    <div class="grid grid-cols-3 gap-2">
+                    <div class="grid grid-cols-3 gap-2" data-lightbox-group>
                         {% for image in deaddrop.images %}
-                            <a href="{{ path('app_deaddrop_image', {filename: image.filename}) }}" target="_blank" class="group relative block aspect-square overflow-hidden rounded-lg bg-muted" data-turbo="false"
-                               data-photo-viewer-target="item" data-photo-group="drop" data-photo-caption="{{ image.kind.label }} of {{ deaddrop.name }}" data-action="click->photo-viewer#open">
+                            <a href="{{ path('app_deaddrop_image', {filename: image.filename}) }}" class="group relative block aspect-square overflow-hidden rounded-lg bg-muted" data-turbo="false"
+                               data-lightbox="{{ image.kind.label }} of {{ deaddrop.name }}">
                                 <img src="{{ path('app_deaddrop_image', {filename: image.filename}) }}" alt="{{ image.kind.label }} of {{ deaddrop.name }}" loading="lazy" class="size-full object-cover transition group-hover:scale-105">
                                 <span class="absolute inset-x-0 bottom-0 bg-black/60 px-1.5 py-0.5 text-[10px] text-white">{{ image.kind.label }}</span>
                             </a>
