@@ -156,10 +156,7 @@
                         </twig:DropdownMenu:Content>
                     </twig:DropdownMenu>
                 {% endif %}
-                <twig:Button variant="ghost" size="icon" data-controller="theme" data-action="theme#toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                    <twig:ux:icon name="lucide:moon" class="dark:hidden" />
-                    <twig:ux:icon name="lucide:sun" class="hidden dark:block" />
-                </twig:Button>
+                <twig:ThemeSwitch label="Toggle dark mode" title="Toggle dark mode" class="size-9 min-h-9 min-w-9 rounded-control border-0 bg-transparent px-0" />
                 {% if app.user %}
                     <twig:DropdownMenu id="user-menu" side="bottom" align="end">
                         <twig:DropdownMenu:Trigger>
