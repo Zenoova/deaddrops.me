@@ -1,0 +1,4 @@
+<button type="button" data-slot="drawer-trigger" {{ attributes.defaults({'data-action': 'drawer#open', class: 'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control border border-border bg-card px-4 text-sm font-medium hover:bg-muted'|tailwind_classes}) }}>
+    {##- The label of the button that opens the drawer. -#}
+    {%- block content %}{% endblock -%}
+</button>
