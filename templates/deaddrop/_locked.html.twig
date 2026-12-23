@@ -1,5 +1,5 @@
 {# A paid drop the member has not unlocked: its price in tokens, and how to unlock it. #}
-<div class="rounded-xl border border-dashed p-4">
+<twig:Card class="border-dashed">
     <div class="flex items-start gap-3">
         <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
             <twig:ux:icon name="lucide:lock" class="size-4" />
@@ -22,4 +22,4 @@
             <p class="text-center text-xs text-muted-foreground">You have {{ balance }} {{ balance == 1 ? 'token' : 'tokens' }}.</p>
         </div>
     {% endif %}
-</div>
+</twig:Card>
