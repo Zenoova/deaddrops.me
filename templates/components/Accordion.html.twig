@@ -13,7 +13,7 @@
     {% for item in items %}
         <details class="group/item border-b border-border [&::details-content]:[block-size:0] [&::details-content]:overflow-clip [&::details-content]:transition-[block-size,content-visibility] [&::details-content]:transition-discrete [&::details-content]:duration-300 [&::details-content]:ease-spring [&[open]::details-content]:[block-size:auto] [interpolate-size:allow-keywords]" {% if group %}name="{{ group }}"{% endif %} {{ loop.index0 == defaultOpen ? 'open' }}>
             <summary class="flex min-h-[3.125rem] cursor-pointer list-none items-center justify-between gap-5 py-2 font-medium [&::-webkit-details-marker]:hidden {{ size == 'lg' ? 'text-lg' : 'text-sm' }}">
-                {{ item.title }}
+                <h3 class="m-0 font-medium">{{ item.title }}</h3>
                 <twig:ux:icon name="lucide:plus" class="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-spring group-open/item:rotate-45" />
             </summary>
             <div class="pb-4 text-sm leading-relaxed text-muted-foreground">{{ item.content }}</div>
