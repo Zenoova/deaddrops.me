@@ -130,8 +130,8 @@
                             <twig:ux:icon name="lucide:crown" class="text-amber-600 dark:text-amber-400" />
                         </twig:Button>
                     {% else %}
-                        <twig:Button size="sm" as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal" class="bg-amber-500 text-black hover:bg-amber-400 max-sm:px-2" title="Get Premium">
-                            <twig:ux:icon name="lucide:crown" /> <span class="max-sm:sr-only">Premium</span>
+                        <twig:Button size="sm" as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal" class="bg-amber-500 text-black hover:bg-amber-400 max-lg:px-2" title="Get Premium">
+                            <twig:ux:icon name="lucide:crown" /> <span class="max-lg:sr-only">Premium</span>
                         </twig:Button>
                     {% endif %}
                     <twig:DropdownMenu label="More actions" align="end" trigger:id="map-actions-trigger" trigger:class="size-9 px-0 border-0 bg-transparent" menu:class="w-64" trigger:title="More actions" :chevron="false">
@@ -153,7 +153,7 @@
                     <twig:DropdownMenu label="Your account" align="end" trigger:id="user-menu-trigger" trigger:class="border-0 bg-transparent px-2" menu:class="w-56" :chevron="false">
                         <twig:block name="trigger">
                             <twig:Avatar name="{{ app.user.username }}" size="sm" />
-                            <span class="hidden sm:inline">{{ app.user.username }}</span>
+                            <span class="hidden lg:inline">{{ app.user.username }}</span>
                         </twig:block>
                         <twig:DropdownMenu:Label class="truncate text-xs font-normal text-muted-foreground">{{ app.user.email }}</twig:DropdownMenu:Label>
                         <twig:DropdownMenu:Separator />
