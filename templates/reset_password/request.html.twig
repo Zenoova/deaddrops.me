@@ -8,7 +8,7 @@
     {{ form_start(requestForm, {attr: {class: 'flex flex-col gap-5', novalidate: 'novalidate'}}) }}
         <twig:FormField :field="requestForm.email" />
         {{ form_rest(requestForm) }}
-        <twig:Button type="submit" size="lg" class="w-full">Send the reset link</twig:Button>
+        <twig:Button size="md" type="submit" class="w-full">Send the reset link</twig:Button>
     {{ form_end(requestForm) }}
 {% endblock %}
 
