@@ -126,15 +126,15 @@
                         </twig:DropdownMenu:Content>
                     </twig:DropdownMenu>
                     {# The balance, always in sight: a click opens the token packs #}
-                    <twig:Button as="a" variant="ghost" class="gap-1.5 px-2 font-semibold tabular-nums" href="{{ path('app_tokens') }}" data-turbo-frame="modal" aria-label="{{ app.user.tokenBalance }} tokens: buy more" title="Your tokens">
+                    <twig:Button variant="ghost" size="sm" as="a" class="gap-1.5 px-2 font-semibold tabular-nums" href="{{ path('app_tokens') }}" data-turbo-frame="modal" aria-label="{{ app.user.tokenBalance }} tokens: buy more" title="Your tokens">
                         <twig:ux:icon name="lucide:coins" class="text-amber-600 dark:text-amber-400" /> {{ app.user.tokenBalance }}
                     </twig:Button>
                     {% if premium %}
-                        <twig:Button as="a" variant="ghost" size="icon" href="{{ path('app_premium') }}" data-turbo-frame="modal" aria-label="Your Premium subscription" title="Premium">
+                        <twig:Button variant="ghost" size="icon" as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal" aria-label="Your Premium subscription" title="Premium">
                             <twig:ux:icon name="lucide:crown" class="text-amber-600 dark:text-amber-400" />
                         </twig:Button>
                     {% else %}
-                        <twig:Button as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal" class="bg-amber-500 text-black hover:bg-amber-400 max-sm:px-2" title="Get Premium">
+                        <twig:Button size="sm" as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal" class="bg-amber-500 text-black hover:bg-amber-400 max-sm:px-2" title="Get Premium">
                             <twig:ux:icon name="lucide:crown" /> <span class="max-sm:sr-only">Premium</span>
                         </twig:Button>
                     {% endif %}
@@ -163,7 +163,7 @@
                 {% if app.user %}
                     <twig:DropdownMenu id="user-menu" side="bottom" align="end">
                         <twig:DropdownMenu:Trigger>
-                            <twig:Button variant="ghost" {{ ...dropdown_menu_trigger_attrs }}>
+                            <twig:Button variant="ghost" size="sm" {{ ...dropdown_menu_trigger_attrs }}>
                                 <span class="inline-flex size-6 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">{{ app.user.username|first|upper }}</span>
                                 <span class="hidden sm:inline">{{ app.user.username }}</span>
                             </twig:Button>
@@ -181,8 +181,8 @@
                         </twig:DropdownMenu:Content>
                     </twig:DropdownMenu>
                 {% else %}
-                    <twig:Button as="a" href="{{ path('app_login') }}" variant="ghost" class="max-sm:px-2" data-turbo-frame="modal">Log in</twig:Button>
-                    <twig:Button as="a" href="{{ path('app_register') }}" class="max-sm:px-2" data-turbo-frame="modal">Sign up</twig:Button>
+                    <twig:Button variant="ghost" size="sm" as="a" href="{{ path('app_login') }}" class="max-sm:px-2" data-turbo-frame="modal">Log in</twig:Button>
+                    <twig:Button size="sm" as="a" href="{{ path('app_register') }}" class="max-sm:px-2" data-turbo-frame="modal">Sign up</twig:Button>
                 {% endif %}
             </nav>
         </header>
@@ -222,10 +222,10 @@
         </div>
 
         <div class="pointer-events-none absolute right-3 bottom-24 z-10 flex flex-col items-end gap-2 sm:right-4">
-            <twig:Button variant="outline" size="icon-lg" class="pointer-events-auto bg-background/90 shadow-sm backdrop-blur data-[state=active]:text-blue-500 data-[state=denied]:text-muted-foreground data-[state=searching]:animate-pulse" data-deaddrop-map-target="locateButton" data-action="deaddrop-map#locate" aria-label="Show my position" title="Show my position">
+            <twig:Button variant="secondary" size="icon" class="pointer-events-auto bg-background/90 shadow-sm backdrop-blur data-[state=active]:text-blue-500 data-[state=denied]:text-muted-foreground data-[state=searching]:animate-pulse" data-deaddrop-map-target="locateButton" data-action="deaddrop-map#locate" aria-label="Show my position" title="Show my position">
                 <twig:ux:icon name="lucide:locate-fixed" />
             </twig:Button>
-            <twig:Button size="lg" class="pointer-events-auto shadow-sm" data-action="deaddrop-map#startCreating">
+            <twig:Button size="md" class="pointer-events-auto shadow-sm" data-action="deaddrop-map#startCreating">
                 <twig:ux:icon name="lucide:plus" /> Add a drop
             </twig:Button>
         </div>
