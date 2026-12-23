@@ -49,14 +49,14 @@
 
         {% if members %}
             <div class="grid grid-cols-2 gap-2">
-                <twig:Button as="a" variant="outline" target="_blank" rel="noopener noreferrer"
+                <twig:Button variant="secondary" size="sm" as="a" target="_blank" rel="noopener noreferrer"
                     href="https://www.openstreetmap.org/directions?route=%3B{{ deaddrop.latitude }}%2C{{ deaddrop.longitude }}#map=17/{{ deaddrop.latitude }}/{{ deaddrop.longitude }}">
                     <twig:ux:icon name="lucide:navigation" /> Directions
                 </twig:Button>
-                <twig:Button as="a" href="{{ path('app_deaddrop_log', {id: deaddrop.id}) }}">
+                <twig:Button size="sm" as="a" href="{{ path('app_deaddrop_log', {id: deaddrop.id}) }}">
                     <twig:ux:icon name="lucide:notebook-pen" /> Log
                 </twig:Button>
-                <twig:Button as="a" variant="ghost" class="col-span-2" href="{{ path('app_lists_add', {deaddrop: deaddrop.id}) }}" data-turbo-frame="modal">
+                <twig:Button variant="ghost" size="sm" as="a" class="col-span-2" href="{{ path('app_lists_add', {deaddrop: deaddrop.id}) }}" data-turbo-frame="modal">
                     <twig:ux:icon name="lucide:list-plus" /> Add to a list
                     {% if not is_granted('PREMIUM') %}<twig:Badge variant="outline" class="ms-1 border-amber-500/50 text-amber-700 dark:text-amber-400">Premium</twig:Badge>{% endif %}
                 </twig:Button>
