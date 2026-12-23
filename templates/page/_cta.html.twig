@@ -2,7 +2,7 @@
     <h2 class="text-xl font-semibold tracking-tight">Ready for the hunt?</h2>
     <p class="text-muted-foreground">Open the map, search your city and find the dead drop closest to you. A free account unlocks exact spots, pictures and hints.</p>
     <div class="flex flex-wrap gap-2">
-        <twig:Button as="a" href="{{ path('app_home') }}"><twig:ux:icon name="lucide:map" /> Open the map</twig:Button>
-        {% if not app.user %}<twig:Button as="a" href="{{ path('app_register') }}" variant="outline" data-turbo-frame="modal">Create a free account</twig:Button>{% endif %}
+        <twig:Button size="sm" as="a" href="{{ path('app_home') }}"><twig:ux:icon name="lucide:map" /> Open the map</twig:Button>
+        {% if not app.user %}<twig:Button variant="secondary" size="sm" as="a" href="{{ path('app_register') }}" data-turbo-frame="modal">Create a free account</twig:Button>{% endif %}
     </div>
 </section>
