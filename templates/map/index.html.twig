@@ -150,24 +150,20 @@
                 {% endif %}
                 <twig:ThemeSwitch label="Toggle dark mode" title="Toggle dark mode" class="size-9 min-h-9 min-w-9 rounded-control border-0 bg-transparent px-0" />
                 {% if app.user %}
-                    <twig:DropdownMenu id="user-menu" side="bottom" align="end">
-                        <twig:DropdownMenu:Trigger>
-                            <twig:Button variant="ghost" size="sm" {{ ...dropdown_menu_trigger_attrs }}>
-                                <span class="inline-flex size-6 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">{{ app.user.username|first|upper }}</span>
-                                <span class="hidden sm:inline">{{ app.user.username }}</span>
-                            </twig:Button>
-                        </twig:DropdownMenu:Trigger>
-                        <twig:DropdownMenu:Content class="w-48">
-                            <twig:DropdownMenu:Label class="truncate text-xs font-normal text-muted-foreground">{{ app.user.email }}</twig:DropdownMenu:Label>
-                            <twig:DropdownMenu:Separator />
-                            <twig:DropdownMenu:Item as="a" href="{{ path('app_profile') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:user-round" /> Profile</twig:DropdownMenu:Item>
-                            <twig:DropdownMenu:Item as="a" href="{{ path('app_lists') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:list" /> My lists</twig:DropdownMenu:Item>
-                            <twig:DropdownMenu:Item as="a" href="{{ path('app_tokens') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:coins" /> Tokens <span class="ms-auto text-xs text-muted-foreground tabular-nums">{{ app.user.tokenBalance }}</span></twig:DropdownMenu:Item>
-                            <twig:DropdownMenu:Item as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:crown" /> {{ premium ? 'Your subscription' : 'Get Premium' }}</twig:DropdownMenu:Item>
-                            <twig:DropdownMenu:Separator />
-                            <twig:DropdownMenu:Item as="a" href="{{ path('app_forgot_password_request') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:key-round" /> Change password</twig:DropdownMenu:Item>
-                            <twig:DropdownMenu:Item as="a" href="{{ logout_path('main') }}" data-turbo="false"><twig:ux:icon name="lucide:log-out" /> Log out</twig:DropdownMenu:Item>
-                        </twig:DropdownMenu:Content>
+                    <twig:DropdownMenu label="Your account" align="end" trigger:id="user-menu-trigger" trigger:class="border-0 bg-transparent px-2" menu:class="w-56" :chevron="false">
+                        <twig:block name="trigger">
+                            <twig:Avatar name="{{ app.user.username }}" size="sm" />
+                            <span class="hidden sm:inline">{{ app.user.username }}</span>
+                        </twig:block>
+                        <twig:DropdownMenu:Label class="truncate text-xs font-normal text-muted-foreground">{{ app.user.email }}</twig:DropdownMenu:Label>
+                        <twig:DropdownMenu:Separator />
+                        <twig:DropdownMenu:Item as="a" href="{{ path('app_profile') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:user-round" /> Profile</twig:DropdownMenu:Item>
+                        <twig:DropdownMenu:Item as="a" href="{{ path('app_lists') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:list" /> My lists</twig:DropdownMenu:Item>
+                        <twig:DropdownMenu:Item as="a" href="{{ path('app_tokens') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:coins" /> Tokens <span class="ms-auto text-xs text-muted-foreground tabular-nums">{{ app.user.tokenBalance }}</span></twig:DropdownMenu:Item>
+                        <twig:DropdownMenu:Item as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:crown" /> {{ premium ? 'Your subscription' : 'Get Premium' }}</twig:DropdownMenu:Item>
+                        <twig:DropdownMenu:Separator />
+                        <twig:DropdownMenu:Item as="a" href="{{ path('app_forgot_password_request') }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:key-round" /> Change password</twig:DropdownMenu:Item>
+                        <twig:DropdownMenu:Item as="a" href="{{ logout_path('main') }}" data-turbo="false"><twig:ux:icon name="lucide:log-out" /> Log out</twig:DropdownMenu:Item>
                     </twig:DropdownMenu>
                 {% else %}
                     <twig:Button variant="ghost" size="sm" as="a" href="{{ path('app_login') }}" class="max-sm:px-2" data-turbo-frame="modal">Log in</twig:Button>
