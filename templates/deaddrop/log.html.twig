@@ -17,7 +17,7 @@
     {{ form_start(form, {attr: {class: 'flex min-h-0 flex-1 flex-col', novalidate: 'novalidate'}}) }}
         <div class="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4">
             {% for error in form.vars.errors %}
-                <twig:Alert variant="destructive"><twig:ux:icon name="lucide:circle-alert" /><twig:Alert:Description>{{ error.message }}</twig:Alert:Description></twig:Alert>
+                <twig:Alert tone="danger">{{ error.message }}</twig:Alert>
             {% endfor %}
 
             {%- set type_field = form.type -%}
