@@ -1,0 +1,33 @@
+{%- props
+    ## string The name of the product.
+    brand,
+    ## array The columns, as `{title: string, links: array of {label, url}}`.
+    columns = [],
+    ## ?string A short line about the product.
+    tagline = null,
+    ## ?string The URL of the newsletter form.
+    newsletterUrl = null
+-%}
+<footer data-slot="site-footer" {{ attributes.defaults({class: 'w-full border-t border-border'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_2fr]">
+        <div class="grid content-start gap-3">
+            <span class="text-lg font-semibold">{{ brand }}</span>
+            {% if tagline %}<p class="m-0 max-w-xs text-sm text-muted-foreground">{{ tagline }}</p>{% endif %}
+            {% if newsletterUrl %}
+                <form method="post" action="{{ newsletterUrl }}" class="mt-2 flex max-w-xs gap-2">
+                    <input type="email" name="email" required aria-label="Email" placeholder="you@company.com" class="min-h-9 w-full min-w-0 rounded-full border border-input bg-card px-3.5 text-sm outline-none focus:border-foreground">
+                    <twig:Button type="submit" size="sm">Subscribe</twig:Button>
+                </form>
+            {% endif %}
+        </div>
+        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {% for column in columns %}
+                <nav aria-label="{{ column.title }}" class="grid content-start gap-2 text-sm">
+                    <p class="m-0 font-medium">{{ column.title }}</p>
+                    {% for link in column.links %}<a href="{{ link.url }}" class="text-muted-foreground hover:text-foreground">{{ link.label }}</a>{% endfor %}
+                </nav>
+            {% endfor %}
+        </div>
+    </div>
+    <p class="mx-auto max-w-6xl border-t border-border px-5 py-4 text-xs text-muted-foreground">&copy; {{ 'now'|date('Y') }} {{ brand }}. All rights reserved.</p>
+</footer>
