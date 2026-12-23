@@ -7,7 +7,7 @@
     data-slot="lightbox"
     aria-label="{{ label }}"
     data-controller="lightbox"
-    data-action="click@document->lightbox#open click->lightbox#backdrop keydown->lightbox#keys close->lightbox#reset"
+    data-action="click@document->lightbox#open click->lightbox#backdrop keydown->lightbox#keys close->lightbox#reset pointerdown->lightbox#touchStart pointerup->lightbox#touchEnd"
     {{ attributes.defaults({class: 'fixed inset-0 m-0 size-full max-h-none max-w-none bg-transparent p-0 text-white opacity-0 transition-[opacity,overlay,display] transition-discrete duration-200 ease-enter open:opacity-100 starting:open:opacity-0 backdrop:bg-black/85 backdrop:backdrop-blur-md'|tailwind_classes}) }}
 >
     <div class="grid size-full grid-rows-[auto_minmax(0,1fr)_auto] gap-3 p-4" data-lightbox-target="stage">
