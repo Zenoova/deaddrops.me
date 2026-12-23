@@ -59,6 +59,13 @@ export default class extends Controller {
         }
     }
 
+    /** Ticks or unticks an entry: the menu stays open. */
+    toggleCheckbox({ currentTarget }) {
+        const checked = currentTarget.getAttribute('aria-checked') !== 'true';
+        currentTarget.setAttribute('aria-checked', String(checked));
+        currentTarget.querySelector('[data-checkbox-indicator]')?.toggleAttribute('hidden', !checked);
+    }
+
     select({ params: { value } }) {
         this.menuTarget.hidePopover();
         this.dispatch('select', { detail: { value } });
