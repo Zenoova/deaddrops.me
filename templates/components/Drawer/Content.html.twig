@@ -1,10 +1,12 @@
 {%- props
-    ## string The title of the drawer.
-    title,
+    ## ?string The title of the drawer. Without one, the content brings its own heading and fills the drawer.
+    title = null,
     ## ?string A line under the title.
     description = null,
     ## 'left'|'right'|'top'|'bottom' The edge the drawer slides from.
-    side = 'right'
+    side = 'right',
+    ## boolean Whether the drawer stays open beside the page, which stays usable: a click in it never closes it.
+    inline = false
 -%}
 {%- set sides = {
     right: 'ml-auto mr-0 h-dvh max-h-dvh w-[min(30rem,calc(100vw-1rem))] rounded-l-[2.125rem] translate-x-full open:translate-x-0 starting:open:translate-x-full',
@@ -15,10 +17,12 @@
 <dialog
     data-slot="drawer-content"
     data-drawer-target="panel"
-    data-action="click->drawer#backdrop"
-    aria-label="{{ title }}"
+    data-side="{{ side }}"
+    data-action="{{ inline ? 'keydown.esc->drawer#close' : 'click->drawer#backdrop' }}"
+    {% if title %}aria-label="{{ title }}"{% endif %}
     {{ attributes.defaults({class: ('overflow-auto border border-border bg-popover p-0 text-popover-foreground shadow-overlay transition-[translate,overlay,display] transition-discrete duration-[420ms] ease-spring backdrop:bg-black/40 backdrop:backdrop-blur-[4px] ' ~ sides[side])|tailwind_classes}) }}
 >
+    {% if title %}
     <div class="flex min-h-full flex-col gap-4 p-6">
         <header class="flex items-start justify-between gap-4">
             <div class="grid gap-1">
@@ -29,7 +33,13 @@
                 <twig:ux:icon name="lucide:x" class="size-4" />
             </button>
         </header>
+        {{- block('content') -}}
+    </div>
+    {% else %}
         {##- The body of the drawer. -#}
         {%- block content %}{% endblock -%}
-    </div>
+        <button type="button" aria-label="Close" title="Close" class="absolute end-3 top-3 grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="drawer#close">
+            <twig:ux:icon name="lucide:x" class="size-4" />
+        </button>
+    {% endif %}
 </dialog>
