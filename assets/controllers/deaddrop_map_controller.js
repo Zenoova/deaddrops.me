@@ -29,7 +29,7 @@ const STATUSES_KEY = 'deaddrops.map.statuses';
  * The drawer is a side panel on large screens and a bottom sheet on small ones (swipe its handle down to close it).
  */
 export default class extends Controller {
-    static targets = ['map', 'sheet', 'dialog', 'frame', 'counter', 'handle', 'locateButton', 'statusItem', 'randomButton'];
+    static targets = ['map', 'dialog', 'frame', 'counter', 'handle', 'locateButton', 'statusItem', 'randomButton'];
 
     static values = {
         markersUrl: String,
@@ -652,7 +652,6 @@ export default class extends Controller {
         }
 
         const dialog = this.dialogTarget;
-        dialog.removeAttribute('data-closing');
         if (!dialog.open) {
             // Non-modal: the map stays usable while the drawer is open.
             dialog.show();
