@@ -19,17 +19,7 @@
 
     <section class="mt-14" aria-labelledby="faq">
         <h2 id="faq" class="mb-6 text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
-        <div class="divide-y rounded-xl border">
-            {% for item in faq %}
-                <details class="group p-4 [&_summary::-webkit-details-marker]:hidden" {{ loop.first ? 'open' }}>
-                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-medium">
-                        <h3>{{ item.question }}</h3>
-                        <twig:ux:icon name="lucide:chevron-down" class="size-4 shrink-0 text-muted-foreground transition group-open:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <p class="mt-3 text-muted-foreground">{{ item.answer }}</p>
-                </details>
-            {% endfor %}
-        </div>
+        <twig:Accordion items="{{ faq|map(item => {title: item.question, content: item.answer}) }}" :multiple="true" />
     </section>
 
     {{ include('page/_cta.html.twig') }}
