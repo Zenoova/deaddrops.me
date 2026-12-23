@@ -1,6 +1,6 @@
 {%- props
-    ## string The label of the field.
-    label,
+    ## ?string The label of the field. Without one, give the input an `aria-label`.
+    label = null,
     ## ?string A hint shown under the field.
     description = null,
     ## ?string An error. It replaces the hint and marks the field invalid.
@@ -10,9 +10,9 @@
     ## ?string The id of the control. Built from the name when omitted.
     id = null
 -%}
-{%- set controlId = id ?: 'field-' ~ (name ?: label)|lower|replace({' ': '-', '[': '-', ']': ''}) -%}
+{%- set controlId = id ?: 'field-' ~ (name ?: label|default('input'))|lower|replace({' ': '-', '[': '-', ']': ''}) -%}
 <div data-slot="input" {{ attributes.nested('field').defaults({class: 'grid min-w-0'|tailwind_classes}) }}>
-    <label for="{{ controlId }}" class="mb-2 text-sm font-medium">{{ label }}</label>
+    {% if label %}<label for="{{ controlId }}" class="mb-2 text-sm font-medium">{{ label }}</label>{% endif %}
     <input
         id="{{ controlId }}"
         {% if name %}name="{{ name }}"{% endif %}
