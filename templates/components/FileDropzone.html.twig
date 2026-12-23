@@ -1,0 +1,36 @@
+{%- props
+    ## string The title of the drop area.
+    label = 'Add files',
+    ## string The line under the title.
+    description = 'Drop files here or choose from your device',
+    ## ?string The name of the file input, sent as `name[]` when `multiple`.
+    name = null,
+    ## ?string The accepted file types, as the `accept` attribute.
+    accept = null,
+    ## boolean Whether several files can be added.
+    multiple = true,
+    ## int The largest number of files.
+    maxFiles = 5,
+    ## ?int The largest size of one file, in bytes.
+    maxSize = null
+-%}
+<div data-slot="file-dropzone" data-file-dropzone-max-files-value="{{ maxFiles }}" {% if maxSize %}data-file-dropzone-max-size-value="{{ maxSize }}"{% endif %} {{ attributes.defaults({class: 'grid w-full min-w-0 gap-3'|tailwind_classes, 'data-controller': 'file-dropzone'}) }}>
+    <label class="group/zone flex cursor-pointer flex-col items-center gap-1 rounded-[2.125rem] border border-dashed border-input bg-card px-5 py-8 text-center transition-colors hover:bg-muted has-focus-visible:ring-2 has-focus-visible:ring-ring data-[over]:border-foreground data-[over]:bg-muted" data-file-dropzone-target="zone" data-action="dragover->file-dropzone#over dragleave->file-dropzone#leave drop->file-dropzone#drop">
+        <twig:ux:icon name="lucide:upload" class="mb-2 size-6 text-muted-foreground transition-transform duration-300 ease-spring group-data-[over]/zone:-translate-y-1" />
+        <span class="text-sm font-medium">{{ label }}</span>
+        <span class="text-xs text-muted-foreground">{{ description }}</span>
+        <input type="file" class="sr-only" {% if name %}name="{{ name }}{{ multiple ? '[]' }}"{% endif %} {% if accept %}accept="{{ accept }}"{% endif %} {{ multiple ? 'multiple' }} data-file-dropzone-target="input" data-action="change->file-dropzone#picked">
+    </label>
+    <p class="text-xs text-destructive empty:hidden" role="alert" data-file-dropzone-target="error"></p>
+    <ul class="grid gap-2" data-file-dropzone-target="list"></ul>
+    <template data-file-dropzone-target="row">
+        <li class="flex items-center gap-3 rounded-control border border-border bg-card px-3 py-2 text-sm motion-safe:animate-enter">
+            <twig:ux:icon name="lucide:file" class="size-4 shrink-0 text-muted-foreground" />
+            <span class="min-w-0 flex-1 truncate" data-file-name></span>
+            <span class="shrink-0 text-xs text-muted-foreground tabular-nums" data-file-size></span>
+            <button type="button" aria-label="Remove file" class="grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="file-dropzone#remove">
+                <twig:ux:icon name="lucide:x" class="size-3.5" />
+            </button>
+        </li>
+    </template>
+</div>
