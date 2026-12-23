@@ -9,11 +9,13 @@ use App\Deaddrop\DeaddropSummaries;
 use App\Entity\Deaddrop;
 use App\Entity\User;
 use App\Enum\DeaddropState;
+use App\Enum\DeaddropStatus;
 use App\Geo\BoundingBox;
 use App\Repository\DeaddropListRepository;
 use App\Repository\DeaddropReportRepository;
 use App\Repository\DeaddropRepository;
 use App\Security\PremiumVoter;
+use App\State\StatusFilter;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -31,6 +33,7 @@ final readonly class DeaddropSummaryProvider implements ProviderInterface
         private DeaddropReportRepository $reportRepository,
         private DeaddropListRepository $listRepository,
         private DeaddropSummaries $summaries,
+        private StatusFilter $statusFilter,
         private Security $security,
     ) {
     }
@@ -68,7 +71,7 @@ final readonly class DeaddropSummaryProvider implements ProviderInterface
         }
 
         $deaddrops = match ($operation->getName()) {
-            'deaddrop_summary_in_view' => $this->inView((string) $parameters?->get('bbox')?->getValue()),
+            'deaddrop_summary_in_view' => $this->inView((string) $parameters?->get('bbox')?->getValue(), $this->statusFilter->fromParameter($parameters?->get('status')?->getValue())),
             'deaddrop_summary_search' => $this->deaddropRepository->searchByName((string) $parameters?->get('q')?->getValue()),
             'deaddrop_summary_mine' => $this->deaddropRepository->findByAuthor($user ?? throw new \LogicException(), DeaddropState::from((string) $parameters?->get('state')?->getValue())),
             'deaddrop_summary_list' => $this->inList((int) ($uriVariables['id'] ?? 0), $user),
@@ -79,9 +82,11 @@ final readonly class DeaddropSummaryProvider implements ProviderInterface
     }
 
     /**
+     * @param list<DeaddropStatus>|null $statuses
+     *
      * @return list<Deaddrop>
      */
-    private function inView(string $bbox): array
+    private function inView(string $bbox, ?array $statuses): array
     {
         try {
             $box = BoundingBox::fromString($bbox);
@@ -89,7 +94,7 @@ final readonly class DeaddropSummaryProvider implements ProviderInterface
             throw new BadRequestHttpException($e->getMessage(), $e);
         }
 
-        $ids = array_map(static fn (array $row): int => $row['id'], $this->deaddropRepository->findMarkersInBounds($box, self::IN_VIEW_LIMIT));
+        $ids = array_map(static fn (array $row): int => $row['id'], $this->deaddropRepository->findMarkersInBounds($box, self::IN_VIEW_LIMIT, $statuses));
 
         return [] === $ids ? [] : $this->deaddropRepository->findBy(['id' => $ids], ['name' => 'ASC']);
     }

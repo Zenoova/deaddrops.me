@@ -42,6 +42,23 @@ final class MapFilterTest extends WebTestCase
         self::assertSame(3, array_sum(array_column($this->api('GET', '/api/markers?bbox=-180,-85,180,85&zoom=3'), 'count')));
     }
 
+    public function testTheListOfTheMapFollowsTheSameChoice(): void
+    {
+        $this->drops();
+        $alice = $this->createUser('alice');
+        $this->loginWithToken('alice');
+        $list = '/api/deaddrops/in-view?bbox=2.2,48.8,2.5,48.9';
+
+        $this->api('GET', $list.'&status=working');
+        self::assertResponseStatusCodeSame(403);
+
+        $this->em()->persist(new Subscription($this->em()->find(User::class, $alice->getId()), BillingProvider::Apple, 'sub-1', 'premium_monthly', SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), true));
+        $this->em()->flush();
+
+        self::assertSame(['Old', 'Working'], array_column($this->api('GET', $list.'&status=working,unconfirmed'), 'name'));
+        self::assertCount(3, $this->api('GET', $list));
+    }
+
     public function testChoosingStatusesIsAPremiumFeature(): void
     {
         $this->drops();

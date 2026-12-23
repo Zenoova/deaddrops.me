@@ -33,6 +33,11 @@ use Symfony\Component\Validator\Constraints as Assert;
                     required: true,
                     constraints: [new Assert\NotBlank(), new Assert\Regex(pattern: '/^-?\d+(\.\d+)?(,-?\d+(\.\d+)?){3}$/', message: 'Expected "west,south,east,north".')],
                 ),
+                'status' => new QueryParameter(
+                    schema: ['type' => 'string', 'example' => 'working,unconfirmed'],
+                    description: 'Premium. Only the drops with these statuses, as for /markers.',
+                    constraints: [new Assert\Regex(pattern: '/^(working|unconfirmed|dead)(,(working|unconfirmed|dead))*$/', message: 'Expected statuses among working, unconfirmed and dead, separated by commas.')],
+                ),
                 'sort' => new QueryParameter(
                     schema: ['type' => 'string', 'enum' => DeaddropSort::VALUES],
                     description: 'Premium. "name", "distance" (with lat and lng), "found" (most found first) or "recent".',

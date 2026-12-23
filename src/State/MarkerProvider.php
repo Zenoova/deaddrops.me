@@ -14,7 +14,6 @@ use App\Geo\BoundingBox;
 use App\Map\MapMarker;
 use App\Map\MarkerFinder;
 use App\Repository\DeaddropReportRepository;
-use App\Security\PremiumVoter;
 use App\Security\DeaddropVoter;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -30,6 +29,7 @@ final readonly class MarkerProvider implements ProviderInterface
         private Security $security,
         private PaidDropAccess $paidDropAccess,
         private DeaddropReportRepository $reportRepository,
+        private StatusFilter $statusFilter,
     ) {
     }
 
@@ -48,7 +48,7 @@ final readonly class MarkerProvider implements ProviderInterface
             throw new BadRequestHttpException($e->getMessage(), $e);
         }
 
-        $statuses = $this->statuses($parameters?->get('status')?->getValue());
+        $statuses = $this->statusFilter->fromParameter($parameters?->get('status')?->getValue());
         $members = $this->security->isGranted(DeaddropVoter::VIEW_DETAILS);
         $markers = $this->markerFinder->find($box, is_numeric($zoom) && !$zoom instanceof ParameterNotFound ? (int) $zoom : null, $statuses);
         $user = $this->security->getUser();
@@ -77,28 +77,5 @@ final readonly class MarkerProvider implements ProviderInterface
             },
             $markers,
         );
-    }
-
-    /**
-     * The statuses to show, in the order of the enum, null for all of them. Choosing is a Premium feature.
-     *
-     * @return list<DeaddropStatus>|null
-     */
-    private function statuses(mixed $parameter): ?array
-    {
-        if (!\is_string($parameter) || '' === $parameter) {
-            return null;
-        }
-        $wanted = explode(',', $parameter);
-        $statuses = array_values(array_filter(DeaddropStatus::cases(), static fn (DeaddropStatus $status): bool => \in_array($status->value, $wanted, true)));
-        // Every status is the same as no choice: free for everybody
-        if (\count($statuses) === \count(DeaddropStatus::cases())) {
-            return null;
-        }
-        if (!$this->security->isGranted(PremiumVoter::PREMIUM)) {
-            throw new AccessDeniedHttpException('Choosing the drops shown on the map is a feature of deaddrops.me Premium.');
-        }
-
-        return $statuses;
     }
 }
