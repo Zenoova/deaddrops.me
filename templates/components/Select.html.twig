@@ -1,0 +1,44 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## array The choices, as `{value: string, label: string, disabled?: boolean}`.
+    options,
+    ## ?string The selected value.
+    value = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## string The text shown before a choice is made.
+    placeholder = 'Select an option',
+    ## ?string A hint shown under the field.
+    description = null,
+    ## boolean Whether the field is disabled.
+    disabled = false
+-%}
+{%- set current = options|find(o => o.value == value) -%}
+<div data-slot="select" {{ attributes.defaults({class: 'grid min-w-0 gap-2'|tailwind_classes, 'data-controller': 'select'}) }}>
+    <span class="text-sm font-medium">{{ label }}</span>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-select-target="input">{% endif %}
+    <button
+        type="button"
+        role="combobox"
+        aria-label="{{ label }}"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        class="group/select flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-control border border-border bg-card px-3 text-start text-sm transition-colors hover:border-input hover:bg-muted aria-expanded:border-input aria-expanded:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+        data-select-target="trigger"
+        data-action="select#toggle keydown->select#openWithKeys"
+        {{ disabled ? 'disabled' }}
+    >
+        <span class="min-w-0 flex-1 truncate {{ current ? '' : 'text-muted-foreground' }}" data-select-target="label">{{ current ? current.label : placeholder }}</span>
+        <twig:ux:icon name="lucide:chevron-down" class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-aria-expanded/select:rotate-180" />
+    </button>
+    <div popover="auto" role="listbox" aria-label="{{ label }}" class="fixed inset-auto m-0 max-h-72 overflow-y-auto rounded-panel border border-border bg-popover p-1.5 text-popover-foreground shadow-overlay opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-150 ease-enter -translate-y-1 open:translate-y-0 open:opacity-100 starting:open:-translate-y-1 starting:open:opacity-0" data-select-target="list" data-action="toggle->select#toggled keydown->select#navigate">
+        {% for option in options %}
+            <button type="button" role="option" tabindex="-1" aria-selected="{{ option.value == value ? 'true' : 'false' }}" class="group/option flex w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] px-3 py-2 text-start text-sm outline-none hover:bg-muted focus:bg-muted disabled:cursor-not-allowed disabled:opacity-45" data-value="{{ option.value }}" data-select-target="option" data-action="select#choose" {{ option.disabled|default(false) ? 'disabled' }}>
+                <span class="truncate">{{ option.label }}</span>
+                <twig:ux:icon name="lucide:check" class="invisible size-4 shrink-0 group-aria-selected/option:visible" />
+            </button>
+        {% endfor %}
+    </div>
+    {% if description %}<span class="text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+</div>
