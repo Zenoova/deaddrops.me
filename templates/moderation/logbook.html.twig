@@ -10,7 +10,7 @@
             <twig:Alert tone="success">{{ done == 'removed' ? 'The comment and the picture were removed. The visit still counts.' : 'The entry is visible again and its reports were dismissed.' }}</twig:Alert>
         {% endif %}
 
-        <div class="flex flex-col gap-2 rounded-lg border p-4">
+        <twig:Card>
             {% if entry.originalComment %}
                 <p class="break-words whitespace-pre-line">{{ entry.originalComment }}</p>
             {% else %}
@@ -22,7 +22,7 @@
                 </a>
             {% endif %}
             <p class="text-muted-foreground">{{ entry.hidden ? 'Hidden from members until you decide.' : 'Visible to members.' }}</p>
-        </div>
+        </twig:Card>
 
         {% if flags is not empty %}
             <div class="flex flex-col gap-2">
