@@ -39,7 +39,7 @@
     <span aria-hidden="true" class="absolute inset-0 hidden place-items-center group-aria-busy/button:grid">
         <span class="size-4 animate-spin rounded-full border-[1.5px] border-current border-r-transparent motion-reduce:animate-none"></span>
     </span>
-    <span class="inline-flex items-center justify-center gap-2 whitespace-nowrap transition-opacity duration-150 group-aria-busy/button:opacity-0" data-button-target="label">
+    <span {{ attributes.nested('label').defaults({class: 'inline-flex items-center justify-center gap-2 whitespace-nowrap transition-opacity duration-150 group-aria-busy/button:opacity-0'|tailwind_classes}) }} data-button-target="label">
         {##- The button label and/or icon. -#}
         {%- block content %}{% endblock -%}
     </span>
