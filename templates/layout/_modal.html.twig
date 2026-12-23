@@ -8,8 +8,8 @@
     data-modal-background-url-value="{{ modal_background_url|default(path('app_home')) }}"
     data-action="turbo:before-fetch-request->modal#loading turbo:frame-load->modal#loaded"
 >
-    <twig:Dialog id="modal">
-        <twig:Dialog:Content class="max-h-[calc(100svh-2rem)] overflow-y-auto p-6 sm:max-w-md" data-modal-target="dialog">
+    <twig:Dialog>
+        <twig:Dialog:Content class="sm:w-[min(calc(100vw-2rem),448px)]" data-modal-target="dialog" aria-labelledby="dialog-modal-title" aria-describedby="dialog-modal-description">
             {% if modal_content is defined %}
                 {{ modal_content|raw }}
             {% else %}
