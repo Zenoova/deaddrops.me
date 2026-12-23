@@ -7,8 +7,8 @@
     <h1 class="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">What is a USB dead drop?</h1>
     <p class="text-lg text-pretty text-muted-foreground">The offline, anonymous file-sharing treasure hunt hidden in the walls of your city.</p>
     <div class="flex flex-wrap gap-2">
-        <twig:Button as="a" href="{{ path('app_home') }}" size="lg"><twig:ux:icon name="lucide:map" /> Explore the map</twig:Button>
-        <twig:Button as="a" href="{{ path('app_guide') }}" size="lg" variant="outline">Read the guide</twig:Button>
+        <twig:Button size="md" as="a" href="{{ path('app_home') }}"><twig:ux:icon name="lucide:map" /> Explore the map</twig:Button>
+        <twig:Button variant="secondary" size="md" as="a" href="{{ path('app_guide') }}">Read the guide</twig:Button>
     </div>
 {% endblock %}
 
