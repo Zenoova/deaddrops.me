@@ -173,7 +173,7 @@
         </header>
 
         {% if not app.user %}
-            <div class="pointer-events-none absolute inset-x-0 top-[4.5rem] z-10 flex justify-center px-3">
+            <div class="pointer-events-none absolute inset-x-0 top-[4.5rem] z-[5] flex justify-center px-3">
                 <p class="pointer-events-auto hidden rounded-full border bg-background/90 px-3 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur md:block">
                     Positions are approximate. <a href="{{ path('app_register') }}" data-turbo-frame="modal" class="font-medium text-foreground underline underline-offset-2">Sign up</a> to see the exact spots.
                 </p>
@@ -183,7 +183,7 @@
                 Members who are not subscribed: a discreet reminder of Premium, and once a day the subscription
                 opens by itself when they come back to the map (see premium_nudge_controller.js).
             #}
-            <div class="pointer-events-none absolute inset-x-0 top-[4.5rem] z-10 flex justify-center px-3">
+            <div class="pointer-events-none absolute inset-x-0 top-[4.5rem] z-[5] flex justify-center px-3">
                 <a href="{{ path('app_premium') }}" data-turbo-frame="modal"
                    class="pointer-events-auto flex items-center gap-2 rounded-full border border-amber-500/40 bg-background/90 px-3 py-1 text-xs shadow-sm backdrop-blur transition hover:bg-amber-500/10"
                    {% if modal_content is not defined %}data-controller="premium-nudge" data-premium-nudge-key-value="premium-nudge-{{ app.user.id }}"{% endif %}>
