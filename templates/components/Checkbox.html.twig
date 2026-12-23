@@ -6,7 +6,9 @@
     ## ?string The id of the control. Built from the name when omitted.
     id = null,
     ## boolean Whether the box shows a dash, for a partly selected group.
-    indeterminate = false
+    indeterminate = false,
+    ## ?string An error shown under the label.
+    error = null
 -%}
 {%- set controlName = attributes.render('name') -%}
 {%- set controlId = id ?: 'check-' ~ (controlName ?: label|default('box'))|lower|replace({' ': '-', '[': '-', ']': ''}) -%}
@@ -24,10 +26,15 @@
         </svg>
         <span aria-hidden="true" class="pointer-events-none absolute hidden h-0.5 w-2.5 rounded-full bg-background peer-indeterminate:block"></span>
     </span>
-    {% if label or description %}
+    {%- set text -%}
+        {##- A label with markup, such as links, instead of the `label` prop. -#}
+        {%- block content %}{% endblock -%}
+    {%- endset -%}
+    {% if label or description or error or text|trim %}
         <span class="grid min-w-0 gap-0.5 pt-3">
-            {% if label %}<label for="{{ controlId }}" class="cursor-pointer text-sm font-medium leading-[1.4]">{{ label }}</label>{% endif %}
+            {% if label or text|trim %}<label for="{{ controlId }}" class="cursor-pointer text-sm leading-[1.4] {{ label ? 'font-medium' }}">{{ label ?: text|trim|raw }}</label>{% endif %}
             {% if description %}<span class="text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+            {% if error %}<span data-slot="field-error" role="alert" class="text-xs text-destructive">{{ error }}</span>{% endif %}
         </span>
     {% endif %}
 </div>
