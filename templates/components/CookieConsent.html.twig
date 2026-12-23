@@ -1,0 +1,34 @@
+{%- props
+    ## array The categories, as `{id: string, label: string, description?: string, required?: boolean}`.
+    categories = [
+        {id: 'necessary', label: 'Necessary', description: 'Needed for the site to work.', required: true},
+        {id: 'analytics', label: 'Analytics', description: 'How the site is used.'},
+        {id: 'marketing', label: 'Marketing', description: 'Relevant offers.'},
+    ],
+    ## string The message of the banner.
+    message = 'We use cookies to run the site and, if you agree, to measure how it is used.',
+    ## string The key used to remember the choice in the browser.
+    storageKey = 'cookie-consent',
+    ## 'fixed'|'static' Where the banner sits. With `static`, it stays in the flow of the page.
+    strategy = 'fixed'
+-%}
+<section aria-label="Cookie consent" data-slot="cookie-consent" data-cookie-consent-key-value="{{ storageKey }}" {{ attributes.defaults({class: (strategy == 'fixed' ? 'fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl' : 'relative w-full max-w-xl')|tailwind_classes, 'data-controller': 'cookie-consent'}) }}>
+    <div class="grid gap-3 rounded-panel border border-border bg-popover p-5 text-sm text-popover-foreground shadow-overlay motion-safe:animate-enter" data-cookie-consent-target="banner" hidden>
+        <p class="m-0">{{ message }}</p>
+        <div class="grid gap-3 border-t border-border pt-3" data-cookie-consent-target="preferences" hidden>
+            {% for category in categories %}
+                <label class="flex items-center justify-between gap-4">
+                    <span class="grid"><span class="font-medium">{{ category.label }}</span><span class="text-xs text-muted-foreground">{{ category.description|default('') }}</span></span>
+                    <input type="checkbox" role="switch" class="size-5 shrink-0 accent-foreground" value="{{ category.id }}" data-cookie-consent-target="category" {{ category.required|default(false) ? 'checked disabled' }}>
+                </label>
+            {% endfor %}
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+            <button type="button" class="me-auto rounded-full px-3 py-2 text-muted-foreground hover:text-foreground" data-action="cookie-consent#customize">Customize</button>
+            <button type="button" class="rounded-control border border-border px-4 py-2 font-medium hover:bg-muted" data-action="cookie-consent#rejectAll">Reject all</button>
+            <button type="button" class="rounded-control border border-border px-4 py-2 font-medium hover:bg-muted" data-action="cookie-consent#save" data-cookie-consent-target="save" hidden>Save choice</button>
+            <button type="button" class="rounded-control bg-foreground px-4 py-2 font-medium text-background hover:opacity-90" data-action="cookie-consent#acceptAll">Accept all</button>
+        </div>
+    </div>
+    <button type="button" hidden class="rounded-full border border-border bg-popover px-3 py-2 text-xs shadow-raised" data-cookie-consent-target="reopen" data-action="cookie-consent#reopen">Cookie settings</button>
+</section>
