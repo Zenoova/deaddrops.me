@@ -22,23 +22,8 @@
 
     <figure class="flex flex-col gap-2">
         <figcaption class="text-xs text-muted-foreground">Finds, last 30 days</figcaption>
-        <div class="flex h-20 items-end gap-0.5" role="img" aria-label="Finds each day over the last 30 days">
-            {% for day in stats.days %}
-                <span class="flex-1 rounded-t bg-foreground/80 {{ day.found == 0 ? 'bg-muted' }}" style="height: {{ day.found == 0 ? 4 : (day.found / max_day * 100)|round }}%" title="{{ day.date|date('M j') }}: {{ day.found }} found, {{ day.logs }} {{ day.logs == 1 ? 'entry' : 'entries' }}"></span>
-            {% endfor %}
-        </div>
+        <twig:Sparkline values="{{ stats.days|map(d => d.found) }}" label="Finds each day over the last 30 days" class="h-20 w-full text-foreground" />
     </figure>
 
-    <figure class="flex flex-col gap-2">
-        <figcaption class="text-xs text-muted-foreground">Finds by month</figcaption>
-        <ol class="flex flex-col gap-1 text-xs">
-            {% for month in stats.months|reverse %}
-                <li class="grid grid-cols-[4.5rem_1fr_2rem] items-center gap-2">
-                    <span class="text-muted-foreground">{{ (month.month ~ '-01')|date('M Y') }}</span>
-                    <span class="h-2 rounded-full bg-muted"><span class="block h-2 rounded-full bg-foreground/80" style="width: {{ (month.found / max_month * 100)|round }}%"></span></span>
-                    <span class="text-end font-mono">{{ month.found }}</span>
-                </li>
-            {% endfor %}
-        </ol>
-    </figure>
+    <twig:BarChart label="Finds by month" data="{{ stats.months|map(m => {label: (m.month ~ '-01')|date('M'), value: m.found}) }}" :height="120" />
 </section>
