@@ -1,6 +1,6 @@
 {# Replaces the content of the drop drawer. The drop id stays in the content so the map keeps its dot highlighted. #}
 <turbo-frame id="drawer" data-deaddrop-map-target="frame" class="flex min-h-0 flex-1 flex-col">
-    <header data-slot="sheet-header"
+    <header data-slot="drawer-header"
         data-deaddrop-panel="{{ deaddrop.id }}"
         data-deaddrop-url="{{ path('app_deaddrop_log', {id: deaddrop.id}) }}"
         data-deaddrop-title="Sign the logbook — {{ deaddrop.name }} — deaddrops.me"
