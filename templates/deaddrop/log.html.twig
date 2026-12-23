@@ -5,7 +5,7 @@
         data-deaddrop-url="{{ path('app_deaddrop_log', {id: deaddrop.id}) }}"
         data-deaddrop-title="Sign the logbook — {{ deaddrop.name }} — deaddrops.me"
         class="flex items-start gap-2 border-b p-4 pe-12">
-        <twig:Button as="a" variant="ghost" size="icon-sm" class="-ms-1.5 shrink-0" href="{{ path('app_deaddrop_show', {id: deaddrop.id}) }}" aria-label="Back to the drop">
+        <twig:Button variant="ghost" size="icon-sm" as="a" class="-ms-1.5 shrink-0" href="{{ path('app_deaddrop_show', {id: deaddrop.id}) }}" aria-label="Back to the drop">
             <twig:ux:icon name="lucide:arrow-left" />
         </twig:Button>
         <div class="flex min-w-0 flex-col gap-0.5">
@@ -48,9 +48,9 @@
                 <twig:Label for="{{ visited.id }}">{{ visited.label }}</twig:Label>
                 <twig:DatePicker selected="{{ visited.value ?: null }}" dateStyle="long" locale="en" class="block w-full">
                     <twig:DatePicker:Trigger>
-                        <twig:Button
+                        <twig:Button variant="secondary" size="sm"
                             id="{{ visited.id }}"
-                            variant="outline"
+                           
                             class="w-full justify-between font-normal data-[empty=true]:text-muted-foreground"
                             aria-invalid="{{ visited.valid ? 'false' : 'true' }}"
                             {{ ...date_picker_trigger_attrs }}
@@ -86,8 +86,8 @@
             {{ form_rest(form) }}
         </div>
         <footer class="mt-auto grid grid-cols-2 gap-2 border-t p-4">
-            <twig:Button as="a" variant="outline" size="lg" href="{{ path('app_deaddrop_show', {id: deaddrop.id}) }}">Cancel</twig:Button>
-            <twig:Button type="submit" size="lg"><twig:ux:icon name="lucide:send" /> Post</twig:Button>
+            <twig:Button variant="secondary" size="md" as="a" href="{{ path('app_deaddrop_show', {id: deaddrop.id}) }}">Cancel</twig:Button>
+            <twig:Button size="md" type="submit"><twig:ux:icon name="lucide:send" /> Post</twig:Button>
         </footer>
     {{ form_end(form) }}
 </turbo-frame>
