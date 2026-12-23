@@ -9,20 +9,16 @@
     {% set keep = position ? {lat: position.lat, lng: position.lng} : {} %}
     <div class="flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
-            <twig:DropdownMenu id="list-sort" side="bottom" align="start">
-                <twig:DropdownMenu:Trigger>
-                    <twig:Button variant="secondary" size="sm" {{ ...dropdown_menu_trigger_attrs }}>
-                        <twig:ux:icon name="lucide:arrow-down-wide-narrow" />
-                        {{ {name: 'Name', distance: 'Distance', found: 'Most found', recent: 'Newest'}[sort] ?? 'Recently added' }}
-                    </twig:Button>
-                </twig:DropdownMenu:Trigger>
-                <twig:DropdownMenu:Content class="w-48">
-                    <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:clock" /> Recently added</twig:DropdownMenu:Item>
-                    <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'name'}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:arrow-down-a-z" /> Name</twig:DropdownMenu:Item>
-                    <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'distance'}) }}" data-turbo-frame="modal" data-controller="geolocate-link"><twig:ux:icon name="lucide:navigation" /> Distance</twig:DropdownMenu:Item>
-                    <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'found'}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:search-check" /> Most found</twig:DropdownMenu:Item>
-                    <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'recent'}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:sparkles" /> Newest drops</twig:DropdownMenu:Item>
-                </twig:DropdownMenu:Content>
+            <twig:DropdownMenu label="Sort the drops" align="start" trigger:id="list-sort-trigger" trigger:class="" menu:class="w-52">
+                <twig:block name="trigger">
+                    <twig:ux:icon name="lucide:arrow-down-wide-narrow" />
+                    {{ {name: 'Name', distance: 'Distance', found: 'Most found', recent: 'Newest'}[sort] ?? 'Recently added' }}
+                </twig:block>
+                <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:clock" /> Recently added</twig:DropdownMenu:Item>
+                <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'name'}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:arrow-down-a-z" /> Name</twig:DropdownMenu:Item>
+                <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'distance'}) }}" data-turbo-frame="modal" data-controller="geolocate-link"><twig:ux:icon name="lucide:navigation" /> Distance</twig:DropdownMenu:Item>
+                <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'found'}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:search-check" /> Most found</twig:DropdownMenu:Item>
+                <twig:DropdownMenu:Item as="a" href="{{ path('app_list_show', {id: list.id, sort: 'recent'}) }}" data-turbo-frame="modal"><twig:ux:icon name="lucide:sparkles" /> Newest drops</twig:DropdownMenu:Item>
             </twig:DropdownMenu>
             <a href="{{ path('app_lists') }}" data-turbo-frame="modal" class="text-sm text-muted-foreground underline underline-offset-4">All lists</a>
         </div>
