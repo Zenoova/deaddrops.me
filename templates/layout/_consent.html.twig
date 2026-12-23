@@ -4,19 +4,19 @@
      data-controller="analytics-consent"
      data-analytics-consent-measurement-id-value="{{ google_analytics_id }}"
      class="pointer-events-none fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-sm">
-    <section hidden
-             data-analytics-consent-target="banner"
-             role="dialog"
-             aria-labelledby="analytics-consent-title"
-             class="pointer-events-auto flex flex-col gap-3 rounded-xl border bg-background p-4 text-sm shadow-lg">
-        <h2 id="analytics-consent-title" class="font-medium">Help us improve deaddrops.me</h2>
-        <p class="text-muted-foreground">
-            May we measure how the site is used with Google Analytics? It sets cookies only if you agree, and nothing is used for advertising.
-            <a href="{{ path('app_privacy') }}" class="underline underline-offset-2 hover:text-foreground">Privacy policy</a>
-        </p>
-        <div class="grid grid-cols-2 gap-2">
-            <twig:Button variant="secondary" size="sm" data-action="analytics-consent#decline">Decline</twig:Button>
-            <twig:Button size="sm" data-action="analytics-consent#accept">Accept</twig:Button>
-        </div>
-    </section>
+    <twig:CookieConsent strategy="static" :managed="false" :categories="[]" banner:class="pointer-events-auto" banner:data-analytics-consent-target="banner" banner:aria-labelledby="analytics-consent-title" banner:role="dialog">
+        <twig:block name="message">
+            <strong id="analytics-consent-title" class="mb-1 block font-medium">Help us improve deaddrops.me</strong>
+            <span class="text-muted-foreground">
+                May we measure how the site is used with Google Analytics? It sets cookies only if you agree, and nothing is used for advertising.
+                <a href="{{ path('app_privacy') }}" class="underline underline-offset-2 hover:text-foreground">Privacy policy</a>
+            </span>
+        </twig:block>
+        <twig:block name="actions">
+            <div class="grid grid-cols-2 gap-2">
+                <twig:Button variant="secondary" size="sm" data-action="analytics-consent#decline">Decline</twig:Button>
+                <twig:Button size="sm" data-action="analytics-consent#accept">Accept</twig:Button>
+            </div>
+        </twig:block>
+    </twig:CookieConsent>
 </div>
