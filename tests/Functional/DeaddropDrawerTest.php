@@ -58,11 +58,10 @@ final class DeaddropDrawerTest extends WebTestCase
         $client->request('GET', '/d/'.$deaddrop->getId(), server: self::FRAME);
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('[data-controller="photo-viewer"] dialog[data-photo-viewer-target="dialog"]');
-        // The pictures of the drop form one gallery, the photo of the logbook another one; the link still opens the picture
-        self::assertSelectorCount(2, 'a[data-photo-group="drop"][data-photo-viewer-target="item"][data-action="click->photo-viewer#open"]');
-        self::assertSelectorCount(1, 'a[data-photo-group="logbook"][data-photo-viewer-target="item"][href$="'.str_repeat('c', 32).'.webp"]');
-        self::assertSelectorExists('a[data-photo-group="drop"][href][target="_blank"]');
+        // The pictures of the drop form one gallery, the photo of the logbook another one, and none opens a new tab
+        self::assertSelectorCount(2, 'div[data-lightbox-group] a[data-lightbox][href]');
+        self::assertSelectorCount(1, 'ol[data-lightbox-group] a[data-lightbox][href$="'.str_repeat('c', 32).'.webp"]');
+        self::assertSelectorNotExists('a[data-lightbox][target]');
     }
 
     public function testTheDropIdIsInsideTheFrame(): void
