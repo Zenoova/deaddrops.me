@@ -21,7 +21,7 @@ const STATUSES_KEY = 'deaddrops.map.statuses';
  *  - loads the drops of the visible area from the API (/api/markers): zoomed out, the server groups them in clusters
  *    (drawn as counts), zoomed in they come one by one (drawn on a canvas);
  *  - draws the background (white or black map, following the theme), see lib/basemap.js;
- *  - opens drops and the "add a drop" form in the drawer (a Turbo Frame inside the shadcn Sheet);
+ *  - opens drops and the "add a drop" form in the drawer (a Turbo Frame inside the oddwhy Drawer);
  *  - lets the user pick the position of a new drop on the map;
  *  - shows the user's own position (it never leaves the browser);
  *  - flies to the places picked in the city search.
