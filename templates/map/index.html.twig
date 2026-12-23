@@ -134,22 +134,18 @@
                             <twig:ux:icon name="lucide:crown" /> <span class="max-sm:sr-only">Premium</span>
                         </twig:Button>
                     {% endif %}
-                    <twig:DropdownMenu id="map-actions" side="bottom" align="end">
-                        <twig:DropdownMenu:Trigger>
-                            <twig:Button variant="ghost" size="icon" aria-label="More actions" title="More actions" {{ ...dropdown_menu_trigger_attrs }}>
-                                <twig:ux:icon name="lucide:ellipsis" />
-                            </twig:Button>
-                        </twig:DropdownMenu:Trigger>
-                        <twig:DropdownMenu:Content class="w-64">
-                            <twig:DropdownMenu:Item as="a" href="{{ path('app_lists_add') }}" data-turbo-frame="modal" data-action="deaddrop-map#withVisibleBounds">
-                                <twig:ux:icon name="lucide:list-plus" /> Add the visible drops to a list
-                                {% if not premium %}<twig:ux:icon name="lucide:crown" class="ms-auto text-amber-600 dark:text-amber-400" />{% endif %}
-                            </twig:DropdownMenu:Item>
-                            <twig:DropdownMenu:Item as="a" href="{{ path('app_lists') }}" data-turbo-frame="modal">
-                                <twig:ux:icon name="lucide:list" /> My lists
-                                {% if not premium %}<twig:ux:icon name="lucide:crown" class="ms-auto text-amber-600 dark:text-amber-400" />{% endif %}
-                            </twig:DropdownMenu:Item>
-                        </twig:DropdownMenu:Content>
+                    <twig:DropdownMenu label="More actions" align="end" trigger:id="map-actions-trigger" trigger:class="size-9 px-0 border-0 bg-transparent" menu:class="w-64" trigger:title="More actions" :chevron="false">
+                        <twig:block name="trigger">
+                            <twig:ux:icon name="lucide:ellipsis" />
+                        </twig:block>
+                        <twig:DropdownMenu:Item as="a" href="{{ path('app_lists_add') }}" data-turbo-frame="modal" data-action="deaddrop-map#withVisibleBounds">
+                            <twig:ux:icon name="lucide:list-plus" /> Add the visible drops to a list
+                            {% if not premium %}<twig:ux:icon name="lucide:crown" class="ms-auto text-amber-600 dark:text-amber-400" />{% endif %}
+                        </twig:DropdownMenu:Item>
+                        <twig:DropdownMenu:Item as="a" href="{{ path('app_lists') }}" data-turbo-frame="modal">
+                            <twig:ux:icon name="lucide:list" /> My lists
+                            {% if not premium %}<twig:ux:icon name="lucide:crown" class="ms-auto text-amber-600 dark:text-amber-400" />{% endif %}
+                        </twig:DropdownMenu:Item>
                     </twig:DropdownMenu>
                 {% endif %}
                 <twig:ThemeSwitch label="Toggle dark mode" title="Toggle dark mode" class="size-9 min-h-9 min-w-9 rounded-control border-0 bg-transparent px-0" />
