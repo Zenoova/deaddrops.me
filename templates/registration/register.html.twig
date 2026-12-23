@@ -17,14 +17,10 @@
                 <twig:FormField :field="form.plainPassword.second" />
                 <div class="flex flex-col gap-3">
                     {%- for field in [form.agreeTerms, form.marketingOptIn] -%}
-                        <div class="flex flex-col gap-1.5">
-                            <twig:Field orientation="horizontal" data-invalid="{{ field.vars.valid ? 'false' : 'true' }}">
-                                <twig:Checkbox id="{{ field.vars.id }}" name="{{ field.vars.full_name }}" value="1" :checked="field.vars.checked" aria-invalid="{{ field.vars.valid ? 'false' : 'true' }}" />
-                                {#- The labels are written in the form type, with links to the legal pages. -#}
-                                <twig:Label for="{{ field.vars.id }}" class="font-normal leading-snug"><span>{{ field.vars.label|raw }}</span></twig:Label>
-                            </twig:Field>
-                            <twig:Field:Error :errors="field.vars.errors" />
-                        </div>
+                        {#- The labels are written in the form type, with links to the legal pages. -#}
+                        <twig:Checkbox id="{{ field.vars.id }}" name="{{ field.vars.full_name }}" value="1" :checked="field.vars.checked" aria-invalid="{{ field.vars.valid ? 'false' : 'true' }}" error="{{ field.vars.errors|length ? field.vars.errors[0].message : '' }}">
+                            <span>{{ field.vars.label|raw }}</span>
+                        </twig:Checkbox>
                         {%- do field.setRendered -%}
                     {%- endfor -%}
                 </div>
