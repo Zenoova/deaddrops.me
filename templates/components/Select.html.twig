@@ -46,5 +46,5 @@
             </button>
         {% endfor %}
     </div>
-    {% if error or description %}<span class="text-xs {{ error ? 'text-destructive' : 'text-muted-foreground' }}">{{ error ?: description }}</span>{% endif %}
+    {% if error or description %}<span {% if error %}data-slot="field-error" role="alert"{% endif %} class="text-xs {{ error ? 'text-destructive' : 'text-muted-foreground' }}">{{ error ?: description }}</span>{% endif %}
 </div>
