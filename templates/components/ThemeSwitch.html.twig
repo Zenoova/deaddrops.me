@@ -1,0 +1,11 @@
+{%- props
+    ## string The accessible name of the button.
+    label = 'Toggle theme',
+    ## boolean Whether only the icon is shown.
+    iconOnly = true
+-%}
+<button type="button" aria-label="{{ label }}" data-slot="theme-switch" {{ attributes.defaults({class: 'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-card px-3 text-sm font-medium transition-[background-color,scale] hover:bg-muted active:scale-95'|tailwind_classes, 'data-controller': 'theme-switch', 'data-action': 'theme-switch#toggle'}) }}>
+    <twig:ux:icon name="lucide:sun" class="size-4 dark:hidden" />
+    <twig:ux:icon name="lucide:moon" class="hidden size-4 dark:block" />
+    {% if not iconOnly %}<span><span class="dark:hidden">Light</span><span class="hidden dark:inline">Dark</span></span>{% endif %}
+</button>
