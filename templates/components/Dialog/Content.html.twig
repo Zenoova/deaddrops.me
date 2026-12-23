@@ -1,38 +1,27 @@
 {%- props
-    ## boolean Whether to display the close button in the top-right corner.
-    showCloseButton = true
+    ## string The title of the dialog.
+    title,
+    ## ?string A line under the title.
+    description = null
 -%}
-{%- set _dialog_id = inject('dialog.id') -%}
-{%- set _dialog_titleId = inject('dialog.titleId') -%}
-{%- set _dialog_descriptionId = inject('dialog.descriptionId') -%}
-
 <dialog
-    id="{{ _dialog_id }}"
-    aria-labelledby="{{ _dialog_titleId }}"
-    aria-describedby="{{ _dialog_descriptionId }}"
     data-slot="dialog-content"
-    data-dialog-target="dialog"
-    {{ attributes.defaults({
-        closedby: 'any',
-        class: 'fixed z-50 m-auto w-full max-w-[calc(100%-2rem)] gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 outline-none sm:max-w-sm opacity-0 scale-95 transition-all duration-100 backdrop:duration-100 open:grid open:scale-100 open:opacity-100 open:backdrop:bg-black/10 supports-backdrop-filter:open:backdrop:backdrop-blur-xs starting:open:scale-95 starting:open:opacity-0 data-closing:scale-95 data-closing:opacity-0 data-closing:backdrop:bg-transparent supports-backdrop-filter:data-closing:backdrop:backdrop-blur-none'|tailwind_classes,
-        'data-action': 'keydown.esc->dialog#close:prevent click->dialog#closeOnClickOutside',
-    }) }}
+    data-dialog-target="panel"
+    data-action="click->dialog#backdrop"
+    aria-label="{{ title }}"
+    {{ attributes.defaults({class: 'm-auto w-[min(calc(100vw-2rem),440px)] max-h-[calc(100dvh-2rem)] overflow-auto rounded-[2.125rem] border border-border bg-popover p-0 text-popover-foreground shadow-overlay opacity-0 scale-[0.96] transition-[opacity,scale,overlay,display] transition-discrete duration-200 ease-enter open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-[0.96] backdrop:bg-black/45 backdrop:backdrop-blur-[7px]'|tailwind_classes}) }}
 >
-    {##- The dialog content, typically includes `Dialog:Header` and optionally `Dialog:Footer`. -#}
-    {%- block content %}{% endblock -%}
-    {% if showCloseButton %}
-        <twig:Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="absolute top-2 end-2"
-            data-slot="dialog-close"
-            command="close"
-            commandfor="{{ _dialog_id }}"
-            data-action="click->dialog#close"
-        >
-            <twig:ux:icon name="lucide:x" />
-            <span class="sr-only">Close</span>
-        </twig:Button>
-    {% endif %}
+    <div class="grid gap-4 p-6">
+        <header class="flex items-start justify-between gap-4">
+            <div class="grid gap-1">
+                <h2 class="m-0 text-xl font-medium">{{ title }}</h2>
+                {% if description %}<p class="m-0 text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+            </div>
+            <button type="button" aria-label="Close" class="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="dialog#close">
+                <twig:ux:icon name="lucide:x" class="size-4" />
+            </button>
+        </header>
+        {##- The body of the dialog. -#}
+        {%- block content %}{% endblock -%}
+    </div>
 </dialog>
