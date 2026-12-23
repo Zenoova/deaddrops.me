@@ -133,6 +133,10 @@ final class ModerationApiTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Something hateful.');
         self::assertSelectorTextContains('body', '3 reports');
+        // A whole page, with the scripts of the image viewer, and no analytics on a signed address
+        self::assertSelectorExists('script[type="importmap"]');
+        self::assertSelectorExists('dialog[data-controller~="lightbox"]');
+        self::assertSelectorNotExists('[data-controller~="analytics-consent"]');
 
         $this->client->submitForm('Remove comment and picture');
         self::assertResponseIsSuccessful();
