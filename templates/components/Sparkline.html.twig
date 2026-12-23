@@ -1,0 +1,19 @@
+{%- props
+    ## array The values, oldest first.
+    values,
+    ## string The accessible description of the trend.
+    label = 'Trend',
+    ## boolean Whether the area under the line is filled.
+    area = true
+-%}
+{%- set low = min(values) -%}
+{%- set high = max(values) -%}
+{%- set span = high > low ? high - low : 1 -%}
+{%- set points = [] -%}
+{%- for value in values -%}
+    {%- set points = points|merge([(values|length > 1 ? loop.index0 / (values|length - 1) * 100 : 50) ~ ',' ~ (28 - (value - low) / span * 24)]) -%}
+{%- endfor -%}
+<svg viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="{{ label }}: from {{ values|first }} to {{ values|last }}" data-slot="sparkline" {{ attributes.defaults({class: 'h-8 w-28 overflow-visible text-signal'|tailwind_classes}) }}>
+    {% if area %}<polygon points="0,32 {{ points|join(' ') }} 100,32" fill="currentColor" opacity="0.12"/>{% endif %}
+    <polyline points="{{ points|join(' ') }}" fill="none" stroke="currentColor" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
