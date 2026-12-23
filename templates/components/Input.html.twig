@@ -1,6 +1,29 @@
-<input
-    data-slot="{{ attributes.render('data-slot')|default('input') }}"
-    {{ attributes.defaults({
-        class: 'h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40'|tailwind_classes,
-    }) }}
->
+{%- props
+    ## string The label of the field.
+    label,
+    ## ?string A hint shown under the field.
+    description = null,
+    ## ?string An error. It replaces the hint and marks the field invalid.
+    error = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## ?string The id of the control. Built from the name when omitted.
+    id = null
+-%}
+{%- set controlId = id ?: 'field-' ~ (name ?: label)|lower|replace({' ': '-', '[': '-', ']': ''}) -%}
+<div data-slot="input" {{ attributes.nested('field').defaults({class: 'grid min-w-0'|tailwind_classes}) }}>
+    <label for="{{ controlId }}" class="mb-2 text-sm font-medium">{{ label }}</label>
+    <input
+        id="{{ controlId }}"
+        {% if name %}name="{{ name }}"{% endif %}
+        {% if error %}aria-invalid="true"{% endif %}
+        {% if error or description %}aria-describedby="{{ controlId }}-message"{% endif %}
+        {{ attributes.defaults({
+            type: 'text',
+            class: 'min-h-11 w-full rounded-control border border-input bg-card px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground hover:border-foreground focus-visible:border-foreground aria-invalid:border-destructive aria-invalid:hover:border-destructive disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-50'|tailwind_classes,
+        }) }}
+    >
+    {% if error or description %}
+        <span id="{{ controlId }}-message" class="pt-2 text-xs motion-safe:animate-enter {{ error ? 'text-destructive' : 'text-muted-foreground' }}">{{ error ?: description }}</span>
+    {% endif %}
+</div>
