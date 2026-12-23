@@ -92,38 +92,34 @@
                 {% if app.user %}
                     {% set premium = is_granted('PREMIUM') %}
                     {# The drops shown on the map: Premium chooses the statuses; the dots of the member's progress are for all #}
-                    <twig:DropdownMenu id="map-filter" side="bottom" align="end">
-                        <twig:DropdownMenu:Trigger>
-                            <twig:Button variant="ghost" size="icon" aria-label="Drops shown on the map" title="Drops shown on the map" {{ ...dropdown_menu_trigger_attrs }}>
-                                <twig:ux:icon name="lucide:list-filter" />
-                            </twig:Button>
-                        </twig:DropdownMenu:Trigger>
-                        <twig:DropdownMenu:Content class="w-64">
-                            <twig:DropdownMenu:Label class="flex items-center">
-                                Drops shown
-                                {% if not premium %}<twig:ux:icon name="lucide:crown" class="ms-auto size-4 text-amber-600 dark:text-amber-400" />{% endif %}
-                            </twig:DropdownMenu:Label>
-                            {% for status in [constant('App\\Enum\\DeaddropStatus::Working'), constant('App\\Enum\\DeaddropStatus::Unconfirmed'), constant('App\\Enum\\DeaddropStatus::Dead')] %}
-                                <twig:DropdownMenu:CheckboxItem
-                                    checked
-                                    :disabled="not premium"
-                                    data-status="{{ status.value }}"
-                                    data-deaddrop-map-target="statusItem"
-                                    data-action="click->dropdown-menu#toggleCheckbox click->deaddrop-map#toggleStatus"
-                                >
-                                    {{ status.label }}
-                                </twig:DropdownMenu:CheckboxItem>
-                            {% endfor %}
-                            {% if not premium %}
-                                <twig:DropdownMenu:Item as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal" class="text-xs text-muted-foreground">
-                                    <twig:ux:icon name="lucide:crown" class="text-amber-600 dark:text-amber-400" /> Choose which drops to show with Premium
-                                </twig:DropdownMenu:Item>
-                            {% endif %}
-                            <twig:DropdownMenu:Separator />
-                            <twig:DropdownMenu:Label>Your progress</twig:DropdownMenu:Label>
-                            <p class="flex items-center gap-2 px-1.5 py-1 text-sm"><span class="size-3 rounded-full border-2 border-background bg-yellow-400 ring-1 ring-foreground/30"></span> Found by you</p>
-                            <p class="flex items-center gap-2 px-1.5 py-1 text-sm"><span class="size-3 rounded-full border-2 border-foreground bg-blue-900"></span> Looked for, not found</p>
-                        </twig:DropdownMenu:Content>
+                    <twig:DropdownMenu label="Drops shown on the map" align="end" trigger:id="map-filter-trigger" trigger:class="size-9 px-0 border-0 bg-transparent" menu:class="w-64" trigger:title="Drops shown on the map" :chevron="false">
+                        <twig:block name="trigger">
+                            <twig:ux:icon name="lucide:list-filter" />
+                        </twig:block>
+                        <twig:DropdownMenu:Label class="flex items-center">
+                            Drops shown
+                            {% if not premium %}<twig:ux:icon name="lucide:crown" class="ms-auto size-4 text-amber-600 dark:text-amber-400" />{% endif %}
+                        </twig:DropdownMenu:Label>
+                        {% for status in [constant('App\\Enum\\DeaddropStatus::Working'), constant('App\\Enum\\DeaddropStatus::Unconfirmed'), constant('App\\Enum\\DeaddropStatus::Dead')] %}
+                            <twig:DropdownMenu:CheckboxItem
+                                checked
+                                :disabled="not premium"
+                                data-status="{{ status.value }}"
+                                data-deaddrop-map-target="statusItem"
+                                data-action="click->dropdown-menu#toggleCheckbox click->deaddrop-map#toggleStatus"
+                            >
+                                {{ status.label }}
+                            </twig:DropdownMenu:CheckboxItem>
+                        {% endfor %}
+                        {% if not premium %}
+                            <twig:DropdownMenu:Item as="a" href="{{ path('app_premium') }}" data-turbo-frame="modal" class="text-xs text-muted-foreground">
+                                <twig:ux:icon name="lucide:crown" class="text-amber-600 dark:text-amber-400" /> Choose which drops to show with Premium
+                            </twig:DropdownMenu:Item>
+                        {% endif %}
+                        <twig:DropdownMenu:Separator />
+                        <twig:DropdownMenu:Label>Your progress</twig:DropdownMenu:Label>
+                        <p class="flex items-center gap-2 px-1.5 py-1 text-sm"><span class="size-3 rounded-full border-2 border-background bg-yellow-400 ring-1 ring-foreground/30"></span> Found by you</p>
+                        <p class="flex items-center gap-2 px-1.5 py-1 text-sm"><span class="size-3 rounded-full border-2 border-foreground bg-blue-900"></span> Looked for, not found</p>
                     </twig:DropdownMenu>
                     {# The balance, always in sight: a click opens the token packs #}
                     <twig:Button variant="ghost" size="sm" as="a" class="gap-1.5 px-2 font-semibold tabular-nums" href="{{ path('app_tokens') }}" data-turbo-frame="modal" aria-label="{{ app.user.tokenBalance }} tokens: buy more" title="Your tokens">
