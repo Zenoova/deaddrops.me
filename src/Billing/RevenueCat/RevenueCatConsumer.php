@@ -85,10 +85,27 @@ final readonly class RevenueCatConsumer implements ConsumerInterface
                     $user->getBillingId().':'.$productId,
                 );
                 if (null !== $subscription) {
-                    $this->subscriptionManager->grantAllowance($subscription, $transactionId);
+                    $this->subscriptionManager->grantAllowance($subscription, $this->periodReference($payload, $user, $transactionId));
                 }
             }
         }
+    }
+
+    /**
+     * The paid period an event is about. The sandbox of the stores renews a monthly subscription far more often
+     * (every day with TestFlight, every few minutes elsewhere): testers get the tokens once a calendar month.
+     *
+     * @param array<string, mixed> $payload
+     */
+    private function periodReference(array $payload, User $user, string $transactionId): string
+    {
+        if ('SANDBOX' !== ($payload['environment'] ?? null)) {
+            return $transactionId;
+        }
+
+        $purchasedAt = isset($payload['purchased_at_ms']) ? intdiv((int) $payload['purchased_at_ms'], 1000) : time();
+
+        return \sprintf('sandbox:%s:%s', $user->getBillingId(), gmdate('Y-m', $purchasedAt));
     }
 
     private function applyPack(string $type, User $user, int $tokens, string $transactionId, string $cancelReason): void

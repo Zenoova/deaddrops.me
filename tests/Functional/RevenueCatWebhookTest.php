@@ -90,6 +90,20 @@ final class RevenueCatWebhookTest extends WebTestCase
         self::assertSame(200, $this->alice()->getTokenBalance());
     }
 
+    public function testTheFastRenewalsOfTheSandboxGiveTheTokensOnceAMonth(): void
+    {
+        $this->subscriptions = ['premium_monthly' => ['store' => 'app_store', 'expires_date' => (new \DateTimeImmutable('+1 day'))->format(\DATE_ATOM)]];
+        $event = ['product_id' => 'premium_monthly', 'store' => 'APP_STORE', 'environment' => 'SANDBOX'];
+        $day = static fn (string $date): int => (new \DateTimeImmutable($date.' UTC'))->getTimestamp() * 1000;
+
+        $this->consume('evt-1', ['type' => 'INITIAL_PURCHASE', 'transaction_id' => 'S1', 'purchased_at_ms' => $day('2026-12-17')] + $event);
+        $this->consume('evt-2', ['type' => 'RENEWAL', 'transaction_id' => 'S2', 'purchased_at_ms' => $day('2026-12-18')] + $event);
+        self::assertSame(100, $this->alice()->getTokenBalance());
+
+        $this->consume('evt-3', ['type' => 'RENEWAL', 'transaction_id' => 'S3', 'purchased_at_ms' => $day('2027-01-17')] + $event);
+        self::assertSame(200, $this->alice()->getTokenBalance());
+    }
+
     public function testEventsOfUnknownCustomersAreIgnored(): void
     {
         $this->consume('evt-1', ['type' => 'NON_RENEWING_PURCHASE', 'product_id' => 'tokens_100', 'transaction_id' => 'T9', 'app_user_id' => '$RCAnonymousID:abc']);
