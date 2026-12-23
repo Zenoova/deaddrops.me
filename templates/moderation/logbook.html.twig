@@ -20,7 +20,9 @@
                 <p class="text-muted-foreground">No comment.</p>
             {% endif %}
             {% if entry.originalPhoto %}
-                <img src="{{ path('app_deaddrop_image', {filename: entry.originalPhoto}) }}" alt="Picture of the entry" class="mt-2 w-48 rounded-md">
+                <a href="{{ path('app_deaddrop_image', {filename: entry.originalPhoto}) }}" class="mt-2 block w-48" data-lightbox="Picture of the entry">
+                    <img src="{{ path('app_deaddrop_image', {filename: entry.originalPhoto}) }}" alt="Picture of the entry" class="w-full rounded-md">
+                </a>
             {% endif %}
             <p class="text-muted-foreground">{{ entry.hidden ? 'Hidden from members until you decide.' : 'Visible to members.' }}</p>
         </div>
