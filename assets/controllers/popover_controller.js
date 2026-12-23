@@ -1,192 +1,88 @@
+/* stimulusFetch: 'lazy' */
 import { Controller } from '@hotwired/stimulus';
 
-// The native path needs both: a popover without anchor positioning would be centred by the browser.
-const native = HTMLElement.prototype.hasOwnProperty('popover') && CSS.supports('position-area', 'block-end');
-let anchors = 0;
-
+/**
+ * A native popover: the browser closes it on Escape and on an outside click.
+ * This controller places it next to its trigger and moves the focus.
+ */
 export default class extends Controller {
     static targets = ['trigger', 'content'];
 
-    static values = {
-        open: { type: Boolean, default: false },
-        name: { type: String, default: '' },
-    };
+    triggerTargetConnected() {
+        this.#link();
+    }
 
-    #connected = false;
-    #anchor = `--popover-${++anchors}`;
-
-    connect() {
-        this.updateState();
-        this.#connected = true;
+    contentTargetConnected() {
+        this.#link();
     }
 
     disconnect() {
-        this.#connected = false;
+        this.#unlisten();
     }
 
-    contentTargetConnected(content) {
-        if (!native) {
-            return;
-        }
-        this.#connectNative(content);
-        content.addEventListener('beforetoggle', this.#onBeforeToggle);
-        content.addEventListener('toggle', this.#onToggle);
-    }
-
-    contentTargetDisconnected(content) {
-        if (!native) {
-            return;
-        }
-        content.removeEventListener('beforetoggle', this.#onBeforeToggle);
-        content.removeEventListener('toggle', this.#onToggle);
-        content.removeAttribute('popover');
-        content.style.removeProperty('position-anchor');
-        content.style.removeProperty('transform-origin');
-        this.element.style.removeProperty('anchor-name');
-    }
-
-    toggle(event) {
-        event?.preventDefault();
-        this.openValue = !this.openValue;
+    open() {
+        this.contentTarget.showPopover();
     }
 
     close() {
-        this.openValue = false;
+        if (this.contentTarget.matches(':popover-open')) {
+            this.contentTarget.hidePopover();
+        }
     }
 
-    openValueChanged() {
-        if (native && this.hasContentTarget) {
-            this.#toggleNative(this.contentTarget);
-        } else {
-            this.updateState();
+    beforeToggle(event) {
+        if (event.newState === 'open') {
+            // The size is known once the popover is displayed, before it is painted.
+            requestAnimationFrame(() => this.#place());
         }
+    }
 
-        if (!this.openValue) {
+    toggled(event) {
+        const open = event.newState === 'open';
+        this.triggerTarget.setAttribute('aria-expanded', String(open));
+
+        if (!open) {
+            this.#unlisten();
             return;
         }
 
-        if (this.nameValue) {
-            window.dispatchEvent(
-                new CustomEvent('popover:open', {
-                    detail: { name: this.nameValue, source: this.element },
-                })
-            );
-        }
+        this.#place();
+        this.reposition = () => this.#place();
+        addEventListener('scroll', this.reposition, { capture: true, passive: true });
+        addEventListener('resize', this.reposition);
+        this.contentTarget.querySelector('[autofocus], input, button, a[href]')?.focus();
+        this.dispatch('opened');
+    }
 
-        // Skip on initial render so an `open` popover does not steal focus on page load.
-        if (this.#connected) {
-            this.#focusContent();
+    #link() {
+        if (this.hasTriggerTarget && this.hasContentTarget) {
+            this.triggerTarget.popoverTargetElement = this.contentTarget;
         }
     }
 
-    handleGroupOpen(event) {
-        if (!this.nameValue || !this.openValue) {
-            return;
-        }
-        if (event.detail.name !== this.nameValue || event.detail.source === this.element) {
-            return;
-        }
-        this.openValue = false;
-    }
-
-    handleOutsideClick(event) {
-        if (!this.openValue || this.element.contains(event.target)) {
-            return;
-        }
-        this.openValue = false;
-    }
-
-    handleEscape(event) {
-        if (!this.openValue || event.key !== 'Escape') {
-            return;
-        }
-        this.openValue = false;
-        this.triggerTargets[0]?.focus();
-    }
-
-    updateState(open = this.openValue) {
-        const state = open ? 'open' : 'closed';
-
-        this.element.dataset.state = state;
-
-        for (const trigger of this.triggerTargets) {
-            trigger.setAttribute('aria-expanded', String(open));
-            trigger.dataset.state = state;
-        }
-
-        for (const content of this.contentTargets) {
-            content.dataset.state = state;
-            content.setAttribute('aria-hidden', String(!open));
+    #unlisten() {
+        if (this.reposition) {
+            removeEventListener('scroll', this.reposition, { capture: true });
+            removeEventListener('resize', this.reposition);
+            this.reposition = null;
         }
     }
 
-    // Idempotent, as a Turbo morph strips what it sets.
-    #connectNative(content) {
-        if ('manual' !== content.popover) {
-            // Without a transition, so a closed popover goes straight to `display: none`.
-            content.style.transition = 'none';
-            // `manual`: the browser's light dismiss would also close it on a click elsewhere in the root.
-            content.popover = 'manual';
-            content.getBoundingClientRect();
-            content.style.removeProperty('transition');
-        }
-        content.style.positionAnchor = this.#anchor;
-        this.element.style.setProperty('anchor-name', this.#anchor);
-    }
+    #place() {
+        const gap = 6;
+        const margin = 10;
+        const content = this.contentTarget;
+        const anchor = this.triggerTarget.getBoundingClientRect();
+        const { offsetWidth: width, offsetHeight: height } = content;
+        const { side, align } = content.dataset;
 
-    #toggleNative(content) {
-        this.#connectNative(content);
-        if (content.matches(':popover-open') !== this.openValue) {
-            content.togglePopover(this.openValue);
-        }
-        if (this.openValue) {
-            this.#placeTransformOrigin(content);
-        }
-    }
+        const fitsBelow = anchor.bottom + gap + height <= innerHeight - margin;
+        const fitsAbove = anchor.top - gap - height >= margin;
+        const above = side === 'top' ? fitsAbove || !fitsBelow : !fitsBelow && fitsAbove;
 
-    // The browser can flip the content to the other side of its anchor, so it grows from the edge next to it.
-    #placeTransformOrigin(content) {
-        const box = content.getBoundingClientRect();
-        const anchor = this.element.getBoundingClientRect();
-        const x = Math.min(Math.max((anchor.left + anchor.width / 2 - box.left) / box.width, 0), 1);
-        const y = Math.min(Math.max((anchor.top + anchor.height / 2 - box.top) / box.height, 0), 1);
-        content.style.transformOrigin = `${x * 100}% ${y * 100}%`;
-    }
+        let x = align === 'end' ? anchor.right - width : align === 'center' ? anchor.left + (anchor.width - width) / 2 : anchor.left;
+        x = Math.max(margin, Math.min(x, innerWidth - width - margin));
 
-    // Updates the state before the browser shows or hides the content, so the exit transition can play.
-    #onBeforeToggle = (event) => {
-        if ('closed' === event.newState) {
-            this.#placeTransformOrigin(event.target);
-        }
-        this.updateState('open' === event.newState);
-    };
-
-    #onToggle = (event) => {
-        this.openValue = 'open' === event.newState;
-    };
-
-    #focusContent() {
-        const content = this.contentTargets[0];
-        const focusable =
-            content?.querySelector('[autofocus]:not([disabled])') ??
-            content?.querySelector(
-                'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-            );
-        if (!focusable) {
-            return;
-        }
-
-        // `visibility` is transitioned, so the content stays `visibility: hidden` (not
-        // focusable) for at least one frame after opening, and longer on a busy browser.
-        const focusWhenVisible = () => {
-            if (!this.openValue) {
-                return;
-            }
-            focusable.focus();
-            if (document.activeElement !== focusable) {
-                requestAnimationFrame(focusWhenVisible);
-            }
-        };
-        requestAnimationFrame(focusWhenVisible);
+        Object.assign(content.style, { left: `${x}px`, top: `${above ? anchor.top - gap - height : anchor.bottom + gap}px` });
     }
 }

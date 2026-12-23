@@ -1,11 +1,11 @@
-{%- set _popover_open = inject('popover.open', false) -%}
-{%- set popover_trigger_attrs = {
-    'data-slot': 'popover-trigger',
-    'data-popover-target': 'trigger',
-    'data-action': 'click->popover#toggle'|html_attr_type('sst'),
-    'aria-haspopup': 'dialog',
-    'aria-expanded': _popover_open ? 'true' : 'false',
-    'data-state': _popover_open ? 'open' : 'closed',
-} -%}
-{##- The clickable trigger (e.g., a `Button`) that opens the popover. -#}
-{%- block content %}{% endblock -%}
+<button
+    type="button"
+    data-slot="popover-trigger"
+    data-popover-target="trigger"
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    {{ attributes }}
+>
+    {##- The label of the button that opens the popover. -#}
+    {%- block content %}{% endblock -%}
+</button>
