@@ -1,9 +1,6 @@
 {% import 'deaddrop/_macros.html.twig' as ui %}
 {# Turbo keeps the attributes of the <turbo-frame> and only swaps its content: the drop id must be inside. #}
 <turbo-frame id="drawer" data-deaddrop-map-target="frame" class="flex min-h-0 flex-1 flex-col">
-    {# Takes no room of its own: the header and the content stay the children of the frame #}
-    <div data-controller="photo-viewer" class="contents">
-    {{ include('deaddrop/_photo_viewer.html.twig') }}
     {%- set country_name = deaddrop.countryCode ? deaddrop.countryCode|country_label|split(' ')|slice(1)|join(' ') : null -%}
     <header data-slot="sheet-header" data-deaddrop-panel="{{ deaddrop.id }}" data-deaddrop-title="{{ deaddrop.name }} — USB dead drop{{ country_name ? ' in ' ~ country_name }} — deaddrops.me" class="flex flex-col gap-0.5 p-4 gap-2 border-b pe-12">
         <div class="flex flex-wrap items-center gap-1.5">
@@ -132,6 +129,5 @@
         {% else %}
             {{ include('deaddrop/_members_only.html.twig') }}
         {% endif %}
-    </div>
     </div>
 </turbo-frame>
