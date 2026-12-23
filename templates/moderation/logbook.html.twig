@@ -7,10 +7,7 @@
 {% block card_content %}
     <div class="flex flex-col gap-5 text-sm">
         {% if done %}
-            <twig:Alert>
-                <twig:ux:icon name="lucide:check" />
-                <twig:Alert:Description>{{ done == 'removed' ? 'The comment and the picture were removed. The visit still counts.' : 'The entry is visible again and its reports were dismissed.' }}</twig:Alert:Description>
-            </twig:Alert>
+            <twig:Alert tone="success">{{ done == 'removed' ? 'The comment and the picture were removed. The visit still counts.' : 'The entry is visible again and its reports were dismissed.' }}</twig:Alert>
         {% endif %}
 
         <div class="flex flex-col gap-2 rounded-lg border p-4">
