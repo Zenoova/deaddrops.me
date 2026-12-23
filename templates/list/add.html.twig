@@ -14,12 +14,15 @@
         {% if lists is not empty %}
             <fieldset class="flex flex-col gap-2">
                 <legend class="mb-2 text-sm font-medium">Your lists</legend>
-                {% for choice in form.list %}
-                    <label class="flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm has-checked:border-foreground has-checked:bg-muted">
-                        {{ form_widget(choice, {attr: {class: 'size-4 accent-current'}}) }}
-                        <span>{{ choice.vars.label }}</span>
-                    </label>
-                {% endfor %}
+                {%- set options = [] -%}
+                {%- set chosen = null -%}
+                {%- for choice in form.list -%}
+                    {%- set options = options|merge([{value: choice.vars.value, label: choice.vars.label}]) -%}
+                    {%- set chosen = choice.vars.checked ? choice.vars.value : chosen -%}
+                    {%- do choice.setRendered -%}
+                {%- endfor %}
+                <twig:RadioCards name="{{ form.list.vars.full_name }}" label="Your lists" options="{{ options }}" value="{{ chosen }}" layout="list" />
+                {%- do form.list.setRendered %}
             </fieldset>
         {% else %}
             {% do form.list.setRendered %}
