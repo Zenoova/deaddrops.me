@@ -16,10 +16,7 @@
                  data-revenuecat-me-url-value="{{ path('_api_/me_get') }}"
                  data-revenuecat-tokens-value="{{ packs|json_encode }}">
             <h3 class="text-base font-medium">Get tokens</h3>
-            <label class="flex items-start gap-2 text-sm text-muted-foreground">
-                <input type="checkbox" data-revenuecat-target="consent" class="mt-0.5 size-4 accent-current">
-                <span>I want my tokens right away, and I understand that I then lose my 14-day right of withdrawal.</span>
-            </label>
+            <twig:Checkbox id="revenuecat-consent" data-revenuecat-target="consent" label="I want my tokens right away, and I understand that I then lose my 14-day right of withdrawal." />
             {{ include('billing/_packages.html.twig') }}
         </section>
 
