@@ -1,6 +1,16 @@
-<div
-    data-slot="skeleton"
-    {{ attributes.defaults({
-        class: 'animate-pulse rounded-md bg-muted'|tailwind_classes,
-    }) }}
-></div>
+{%- props
+    ## int The number of lines.
+    lines = 3,
+    ## boolean Whether a round avatar comes first.
+    avatar = false,
+    ## string The text read by screen readers.
+    label = 'Loading content'
+-%}
+<div role="status" aria-label="{{ label }}" data-slot="skeleton" {{ attributes.defaults({class: 'flex w-full items-start gap-3'|tailwind_classes}) }}>
+    {% if avatar %}<span class="size-10 shrink-0 rounded-full bg-muted motion-safe:animate-pulse"></span>{% endif %}
+    <span class="grid flex-1 gap-2.5 pt-1">
+        {% for line in 1..lines %}
+            <span class="h-3 rounded-full bg-muted motion-safe:animate-pulse {{ loop.last and lines > 1 ? 'w-3/5' : 'w-full' }}" style="animation-delay: {{ loop.index0 * 80 }}ms"></span>
+        {% endfor %}
+    </span>
+</div>
