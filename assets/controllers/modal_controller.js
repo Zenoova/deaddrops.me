@@ -66,7 +66,6 @@ export default class extends Controller {
 
     show() {
         const dialog = this.dialogTarget;
-        dialog.removeAttribute('data-closing');
         if (!dialog.open) {
             dialog.showModal();
         }
