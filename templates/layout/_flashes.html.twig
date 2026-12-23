@@ -1,8 +1,5 @@
 {% for type, messages in app.flashes(['success', 'error', 'info']) %}
     {% for message in messages %}
-        <twig:Alert variant="{{ type == 'error' ? 'destructive' : 'default' }}" class="mb-4">
-            <twig:ux:icon name="{{ type == 'error' ? 'lucide:circle-alert' : (type == 'success' ? 'lucide:circle-check' : 'lucide:info') }}" />
-            <twig:Alert:Description>{{ message }}</twig:Alert:Description>
-        </twig:Alert>
+        <twig:Alert tone="{{ type == 'error' ? 'danger' : type }}" class="mb-4">{{ message }}</twig:Alert>
     {% endfor %}
 {% endfor %}
