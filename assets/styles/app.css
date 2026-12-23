@@ -1,6 +1,4 @@
 @import 'tailwindcss';
-@import '../vendor/tw-animate-css/dist/tw-animate.css';
-@import '../vendor/shadcn/dist/tailwind.css';
 @import "./oddwhy-ui.css";
 
 /* Map chrome follows the theme */
