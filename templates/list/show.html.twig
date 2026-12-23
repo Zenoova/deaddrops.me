@@ -24,9 +24,7 @@
         </div>
 
         {% if drops is empty %}
-            <p class="rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">
-                This list is empty. Open a drop and press <strong>Add to a list</strong>, or add all the drops visible on the map from the <strong>⋯</strong> menu.
-            </p>
+            <twig:EmptyState icon="lucide:list" title="This list is empty" description="Open a drop and press Add to a list, or add all the drops visible on the map from the ⋯ menu." />
         {% else %}
             <ul class="flex max-h-[50svh] flex-col divide-y overflow-y-auto rounded-xl border text-sm">
                 {% for drop in drops %}
