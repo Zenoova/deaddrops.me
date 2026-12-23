@@ -9,6 +9,6 @@
         <twig:FormField :field="resetForm.plainPassword.first" />
         <twig:FormField :field="resetForm.plainPassword.second" />
         {{ form_rest(resetForm) }}
-        <twig:Button type="submit" size="lg" class="w-full">Change my password</twig:Button>
+        <twig:Button size="md" type="submit" class="w-full">Change my password</twig:Button>
     {{ form_end(resetForm) }}
 {% endblock %}
