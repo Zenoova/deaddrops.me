@@ -1,0 +1,48 @@
+{%- props
+    ## array The cards, as `{value, label, description?, meta?, icon?, disabled?, disabledReason?}`.
+    options,
+    ## string The accessible name of the group.
+    label = 'Options',
+    ## ?string The selected value.
+    value = null,
+    ## ?string The name of the radios. Built from the label when omitted.
+    name = null,
+    ## 'grid'|'list' How the cards are laid out.
+    layout = 'grid',
+    ## int The smallest width of a card in the grid, in pixels.
+    minColumnWidth = 180
+-%}
+{%- set group = name ?: label|lower|replace({' ': '-'}) -%}
+{%- set list = layout == 'list' -%}
+<div
+    role="radiogroup"
+    aria-label="{{ label }}"
+    data-slot="radio-cards"
+    style="{{ list ? '' : 'grid-template-columns: repeat(auto-fill, minmax(min(100%, ' ~ minColumnWidth ~ 'px), 1fr))' }}"
+    {{ attributes.defaults({class: ('relative grid text-sm ' ~ (list ? 'grid-cols-1 gap-2' : 'gap-2.5'))|tailwind_classes, 'data-controller': 'radio-cards', 'data-action': 'change->radio-cards#move'}) }}
+>
+    <span aria-hidden="true" class="pointer-events-none absolute top-0 left-0 z-10 hidden rounded-[20px] border-[1.5px] border-foreground transition-[translate,width,height] duration-[420ms] ease-spring motion-reduce:transition-none" data-radio-cards-target="ring"></span>
+    {% for option in options %}
+        {% set off = option.disabled|default(false) %}
+        <label class="group/card relative grid min-w-0 gap-x-3 gap-y-1 rounded-[20px] border border-border px-4 py-3.5 select-none transition-colors has-checked:bg-foreground/[0.04] has-focus-visible:ring-2 has-focus-visible:ring-ring {{ list ? 'grid-cols-[auto_minmax(0,1fr)_auto] items-center' : 'grid-cols-[minmax(0,1fr)_auto] grid-rows-[1fr_auto] items-start' }} {{ off ? 'cursor-not-allowed bg-muted text-muted-foreground' : 'cursor-pointer bg-card hover:border-input' }}" data-radio-cards-target="card">
+            <input type="radio" name="{{ group }}" value="{{ option.value }}" class="peer sr-only" {{ option.value == value ? 'checked' }} {{ off ? 'disabled' }}>
+            <span class="grid min-w-0 gap-0.5 {{ list ? 'col-start-2 row-start-1' : 'col-start-1 row-start-1' }}">
+                <span class="flex min-w-0 items-center gap-2 font-medium">
+                    {% if option.icon|default %}<twig:ux:icon name="{{ option.icon }}" class="size-[18px] shrink-0 text-muted-foreground group-has-checked/card:text-foreground" />{% endif %}
+                    <span class="truncate">{{ option.label }}</span>
+                </span>
+                {% if off and option.disabledReason|default %}
+                    <span class="text-xs">{{ option.disabledReason }}</span>
+                {% elseif option.description|default %}
+                    <span class="text-xs text-muted-foreground">{{ option.description }}</span>
+                {% endif %}
+            </span>
+            <span aria-hidden="true" class="grid size-[18px] place-items-center rounded-full border-[1.5px] border-input peer-checked:border-foreground peer-checked:bg-foreground {{ list ? 'col-start-1 row-start-1' : 'col-start-2 row-start-1 mt-px' }}">
+                <span class="size-1.5 rounded-full bg-background"></span>
+            </span>
+            {% if option.meta|default %}
+                <span class="whitespace-nowrap tabular-nums {{ list ? 'col-start-3 row-start-1 font-medium' : 'col-span-2 row-start-2 mt-2.5 text-lg' }}">{{ option.meta }}</span>
+            {% endif %}
+        </label>
+    {% endfor %}
+</div>
