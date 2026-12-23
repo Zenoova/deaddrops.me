@@ -12,7 +12,7 @@
                 {#- A full page visit: the provider's page cannot open in the modal -#}
                 <form method="get" action="{{ path(web_login_providers.startRoute(provider)) }}" data-turbo="false">
                     <input type="hidden" name="_target_path" data-modal-target-path>
-                    <twig:Button type="submit" variant="outline" size="lg" class="w-full">
+                    <twig:Button variant="secondary" size="md" type="submit" class="w-full">
                         <twig:ux:icon name="{{ icons[provider.value] }}" class="size-4" aria-hidden="true" />
                         Continue with {{ provider.label }}
                     </twig:Button>
@@ -30,7 +30,7 @@
             <span class="h-px flex-1 bg-border"></span>or<span class="h-px flex-1 bg-border"></span>
         </div>
 
-        <twig:Button type="button" variant="outline" size="lg" class="w-full" data-reveal-target="button" data-action="reveal#reveal" :hidden="open">
+        <twig:Button variant="secondary" size="md" type="button" class="w-full" data-reveal-target="button" data-action="reveal#reveal" :hidden="open">
             <twig:ux:icon name="lucide:mail" class="size-4" aria-hidden="true" />
             {{ email_label }}
         </twig:Button>
