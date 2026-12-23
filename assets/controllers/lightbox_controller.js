@@ -53,6 +53,19 @@ export default class extends Controller {
         }
     }
 
+    // Swipes move through the images on a touch screen.
+    touchStart(event) {
+        this.start = event.pointerType === 'mouse' ? null : event.clientX;
+    }
+
+    touchEnd(event) {
+        const distance = event.clientX - (this.start ?? event.clientX);
+        this.start = null;
+        if (Math.abs(distance) > 50) {
+            distance > 0 ? this.previous() : this.next();
+        }
+    }
+
     reset() {
         this.imageTarget.removeAttribute('src');
         this.links = [];
