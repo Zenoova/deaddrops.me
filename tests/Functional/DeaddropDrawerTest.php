@@ -27,7 +27,7 @@ final class DeaddropDrawerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('main[data-controller="deaddrop-map"] [data-controller~="symfony--ux-leaflet-map--map"]');
-        self::assertSelectorExists('dialog[data-side="left"] turbo-frame#drawer');
+        self::assertSelectorExists('[data-controller="drawer"] dialog[data-side="left"] turbo-frame#drawer');
     }
 
     public function testADropLinkOpensTheMapWithTheDrawer(): void
