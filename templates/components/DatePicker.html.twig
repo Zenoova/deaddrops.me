@@ -29,5 +29,5 @@
     <div popover="auto" role="dialog" aria-label="{{ label }}" class="fixed inset-auto m-0 rounded-panel border border-border bg-popover p-4 text-popover-foreground shadow-overlay opacity-0 transition-[opacity,overlay,display] transition-discrete duration-150 open:opacity-100 starting:open:opacity-0" data-date-picker-target="panel" data-action="toggle->date-picker#toggled calendar:select->date-picker#select">
         <twig:Calendar value="{{ value }}" name="{{ name }}" min="{{ min }}" max="{{ max }}" locale="{{ locale }}" showToday />
     </div>
-    {% if error or description %}<span class="text-xs {{ error ? 'text-destructive' : 'text-muted-foreground' }}">{{ error ?: description }}</span>{% endif %}
+    {% if error or description %}<span {% if error %}data-slot="field-error" role="alert"{% endif %} class="text-xs {{ error ? 'text-destructive' : 'text-muted-foreground' }}">{{ error ?: description }}</span>{% endif %}
 </div>
