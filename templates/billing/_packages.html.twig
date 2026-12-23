@@ -3,9 +3,9 @@
     <twig:Skeleton lines="2" label="Loading the offers" class="sm:col-span-3" />
 </div>
 <template data-revenuecat-target="template">
-    <button type="button" class="flex flex-col items-start gap-0.5 rounded-xl border bg-background p-4 text-left transition hover:bg-muted disabled:opacity-50">
+    <twig:Button variant="secondary" class="h-auto justify-start rounded-xl p-4 text-left" label:class="flex-col items-start gap-0.5">
         <span data-label class="font-medium"></span>
-        <span data-price class="text-sm text-muted-foreground"></span>
-    </button>
+        <span data-price class="text-sm font-normal text-muted-foreground"></span>
+    </twig:Button>
 </template>
 <p data-revenuecat-target="status" role="status" hidden class="text-sm text-muted-foreground"></p>
