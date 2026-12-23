@@ -39,42 +39,7 @@
             {#- The calendar writes the picked day as Y-m-d into a hidden input named like the form field. -#}
             {%- set visited = form.visitedOn.vars -%}
             {%- set today = 'now'|date('Y-m-d') -%}
-            <twig:Field data-invalid="{{ visited.valid ? 'false' : 'true' }}">
-                <twig:Label for="{{ visited.id }}">{{ visited.label }}</twig:Label>
-                <twig:DatePicker selected="{{ visited.value ?: null }}" dateStyle="long" locale="en" class="block w-full">
-                    <twig:DatePicker:Trigger>
-                        <twig:Button variant="secondary" size="sm"
-                            id="{{ visited.id }}"
-                           
-                            class="w-full justify-between font-normal data-[empty=true]:text-muted-foreground"
-                            aria-invalid="{{ visited.valid ? 'false' : 'true' }}"
-                            {{ ...date_picker_trigger_attrs }}
-                        >
-                            <span class="flex items-center gap-2">
-                                <twig:ux:icon name="lucide:calendar" />
-                                <twig:DatePicker:Value placeholder="Pick the day of your visit" />
-                            </span>
-                            <twig:ux:icon name="lucide:chevron-down" data-icon="inline-end" />
-                        </twig:Button>
-                    </twig:DatePicker:Trigger>
-                    <twig:DatePicker:Content>
-                        <twig:Calendar
-                            mode="single"
-                            name="{{ visited.full_name }}"
-                            selected="{{ visited.value ?: null }}"
-                            locale="en"
-                            weekStartsOn="1"
-                            today="{{ today }}"
-                            minDate="2010-01-01"
-                            maxDate="{{ today }}"
-                            captionLayout="dropdown"
-                            startMonth="2010-01-01"
-                            endMonth="{{ today }}"
-                        />
-                    </twig:DatePicker:Content>
-                </twig:DatePicker>
-                <twig:Field:Error :errors="visited.errors" />
-            </twig:Field>
+            <twig:DatePicker id="{{ visited.id }}" name="{{ visited.full_name }}" label="{{ visited.label }}" value="{{ visited.value }}" min="2010-01-01" max="{{ today }}" locale="en" placeholder="Pick the day of your visit" error="{{ visited.errors|length ? visited.errors[0].message : '' }}" />
             {%- do form.visitedOn.setRendered -%}
             <twig:FormField :field="form.comment" description="Optional, except for a note. Do not give away the exact spot." />
             <twig:FormField :field="form.photo" />
