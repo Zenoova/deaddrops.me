@@ -1,0 +1,199 @@
+/* Oddwhy UI theme. Import it after "tailwindcss". */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+    --background: #f9f8f9;
+    --foreground: #282a30;
+    --card: #ffffff;
+    --card-foreground: #282a30;
+    --popover: #ffffff;
+    --popover-foreground: #282a30;
+    --primary: #095eff;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f0f2;
+    --secondary-foreground: #282a30;
+    --muted: #f1f0f2;
+    --muted-foreground: #6f6e77;
+    --accent: #eeedef;
+    --accent-foreground: #282a30;
+    --destructive: oklch(0.577 0.215 27);
+    --success: oklch(0.56 0.14 150);
+    --warning: oklch(0.66 0.15 65);
+    --signal: #095eff;
+    --signal-foreground: #ffffff;
+    --border: #e9e8ea;
+    --input: #dcdbdd;
+    --ring: #0084ff;
+    --radius: 0.5rem;
+    --shade: rgb(0 0 0 / 0.07);
+}
+
+.dark {
+    --background: #08090a;
+    --foreground: #f7f8f8;
+    --card: #0f1011;
+    --card-foreground: #f7f8f8;
+    --popover: #141516;
+    --popover-foreground: #f7f8f8;
+    --primary: #095eff;
+    --primary-foreground: #ffffff;
+    --secondary: #1c1c1f;
+    --secondary-foreground: #f7f8f8;
+    --muted: #1c1c1f;
+    --muted-foreground: #8a8f98;
+    --accent: #232326;
+    --accent-foreground: #f7f8f8;
+    --destructive: oklch(0.7 0.19 22);
+    --success: oklch(0.74 0.15 150);
+    --warning: oklch(0.8 0.14 80);
+    --signal: #0084ff;
+    --signal-foreground: #ffffff;
+    --border: #23252a;
+    --input: #34343a;
+    --ring: #0084ff;
+    --shade: rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-signal: var(--signal);
+    --color-signal-foreground: var(--signal-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --shadow-raised: 0 1px 2px var(--shade), 0 8px 24px -12px var(--shade);
+    --shadow-overlay: 0 1px 2px var(--shade), 0 16px 40px -12px var(--shade);
+    --ease-cue: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    /* A critically damped spring: fast start, smooth settle, no overshoot. */
+    --ease-spring: linear(0, 0.0213, 0.0739, 0.1443, 0.2235, 0.305, 0.3849, 0.4606, 0.5305, 0.594, 0.6508, 0.7011, 0.7452, 0.7836, 0.8168, 0.8454, 0.8699, 0.8907, 0.9084, 0.9234, 0.9361, 0.9467, 0.9557, 0.9632, 0.9694, 0.9747, 0.979, 0.9826, 0.9857, 0.9882, 0.9902, 0.992, 0.9934, 0.9946, 0.9955, 0.9963, 1);
+    --radius-control: 1.125rem;
+    --radius-panel: 1.625rem;
+    --animate-enter: ou-enter 350ms var(--ease-cue) both;
+    --animate-shimmer: ou-shimmer var(--shimmer-duration, 1.6s) linear infinite;
+    --animate-ring: ou-ring 1.4s ease-out infinite;
+    --animate-draw: ou-draw 350ms var(--ease-cue) both;
+    --animate-indeterminate: ou-indeterminate 1.4s ease-in-out infinite;
+    --animate-caret: ou-caret 1s step-end infinite;
+    --animate-aurora: ou-aurora var(--aurora-duration, 60s) linear infinite;
+
+    @keyframes ou-enter {
+        from { opacity: 0; translate: 0 8px; }
+    }
+
+    @keyframes ou-shimmer {
+        from { background-position: 100% 0; }
+        to { background-position: -100% 0; }
+    }
+
+    @keyframes ou-ring {
+        from { box-shadow: 0 0 0 0 color-mix(in oklch, var(--signal) 45%, transparent); }
+        to { box-shadow: 0 0 0 7px color-mix(in oklch, var(--signal) 0%, transparent); }
+    }
+
+    @keyframes ou-draw {
+        from { stroke-dashoffset: 14; }
+        to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes ou-indeterminate {
+        0% { translate: -100% 0; }
+        100% { translate: 250% 0; }
+    }
+
+    @keyframes ou-caret {
+        50% { opacity: 0; }
+    }
+
+    /* The stripes of the aurora drift by one of their periods, which is the same picture again: the loop has no jump. */
+    @keyframes ou-aurora {
+        to { translate: var(--aurora-shift) 0; }
+    }
+}
+
+@utility ou-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+}
+
+/*
+ * The stripes of the Aurora component. The colors repeat along the gradient line every "--aurora-period". The stripes
+ * that hide the colors repeat four times in that length, so that a drift of one period brings back the same picture.
+ * The mask hides the colors, instead of black paint hiding them, which is why the aurora suits a light page.
+ */
+@utility ou-aurora-bands {
+    background-image: repeating-linear-gradient(
+        var(--aurora-angle) in oklab,
+        var(--aurora-base) 0,
+        var(--aurora-accent) calc(var(--aurora-period) * 0.25),
+        var(--aurora-base) calc(var(--aurora-period) * 0.5),
+        var(--aurora-accent-alt) calc(var(--aurora-period) * 0.75),
+        var(--aurora-base) var(--aurora-period)
+    );
+}
+
+@utility ou-aurora-stripes {
+    mask-image: repeating-linear-gradient(
+        var(--aurora-angle),
+        transparent 0,
+        transparent calc(var(--aurora-stripe) * 0.44),
+        #000 calc(var(--aurora-stripe) * 0.63),
+        #000 calc(var(--aurora-stripe) * 0.75),
+        transparent var(--aurora-stripe)
+    );
+}
+
+/* The "marks" spinner: four crop marks that close in, turn a quarter and open again. */
+@keyframes ou-turn {
+    0%, 15% { rotate: 0deg; }
+    70%, 100% { rotate: 90deg; }
+}
+
+@keyframes ou-mark {
+    0%, 100% { translate: 0 0; }
+    25%, 55% { translate: var(--mark-x) var(--mark-y); }
+}
+
+@layer base {
+    * {
+        border-color: var(--border);
+        outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}
