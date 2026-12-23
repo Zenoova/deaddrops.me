@@ -1,46 +1,60 @@
-{% extends 'layout/auth.html.twig' %}
+{% extends 'base.html.twig' %}
 
-{% block title %}Review a logbook entry — deaddrops.me{% endblock %}
-{% block card_title %}Review a logbook entry{% endblock %}
-{% block card_description %}{{ entry.type.label }} on “{{ entry.deaddrop.name }}” by {{ entry.author ? '@' ~ entry.author.username : 'a former member' }}, {{ entry.createdAt|date('j M Y') }}.{% endblock %}
-
-{% block card_content %}
-    <div class="flex flex-col gap-5 text-sm">
-        {% if done %}
-            <twig:Alert tone="success">{{ done == 'removed' ? 'The comment and the picture were removed. The visit still counts.' : 'The entry is visible again and its reports were dismissed.' }}</twig:Alert>
-        {% endif %}
-
-        <twig:Card>
-            {% if entry.originalComment %}
-                <p class="break-words whitespace-pre-line">{{ entry.originalComment }}</p>
-            {% else %}
-                <p class="text-muted-foreground">No comment.</p>
-            {% endif %}
-            {% if entry.originalPhoto %}
-                <a href="{{ path('app_deaddrop_image', {filename: entry.originalPhoto}) }}" class="mt-2 block w-48" data-lightbox="Picture of the entry">
-                    <img src="{{ path('app_deaddrop_image', {filename: entry.originalPhoto}) }}" alt="Picture of the entry" class="w-full rounded-md">
-                </a>
-            {% endif %}
-            <p class="text-muted-foreground">{{ entry.hidden ? 'Hidden from members until you decide.' : 'Visible to members.' }}</p>
-        </twig:Card>
-
-        {% if flags is not empty %}
-            <div class="flex flex-col gap-2">
-                <p class="font-medium">{{ flags|length }} report{{ flags|length > 1 ? 's' }}</p>
-                <ul class="flex flex-col gap-1 text-muted-foreground">
-                    {% for flag in flags %}
-                        <li>@{{ flag.reporter.username }} · {{ flag.reason.label }}{% if flag.comment %} · “{{ flag.comment }}”{% endif %}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <form method="post" action="{{ action }}" class="flex gap-3">
-                <input type="hidden" name="_token" value="{{ csrf_token('moderate-' ~ entry.id) }}">
-                <twig:Button variant="danger" size="sm" type="submit" name="decision" value="remove">Remove comment and picture</twig:Button>
-                <twig:Button variant="secondary" size="sm" type="submit" name="decision" value="keep">Keep it</twig:Button>
-            </form>
-        {% elseif not done %}
-            <p class="text-muted-foreground">No pending report on this entry.</p>
-        {% endif %}
-    </div>
+{#
+    A page of its own, opened from the email of a report. No analytics: the signed link is in its address.
+#}
+{% block meta %}
+    <title>Review a logbook entry — deaddrops.me</title>
+    <meta name="robots" content="noindex, nofollow">
 {% endblock %}
+
+{% block body %}
+    <main class="mx-auto flex w-full max-w-lg flex-col gap-6 px-4 py-10">
+        <header class="flex flex-col gap-1.5">
+            <div>{{ include('layout/_logo.html.twig', {height: 'h-6'}) }}</div>
+            <h1 class="mt-3 text-lg leading-none font-semibold">Review a logbook entry</h1>
+            <p class="text-sm text-muted-foreground">{{ entry.type.label }} on “{{ entry.deaddrop.name }}” by {{ entry.author ? '@' ~ entry.author.username : 'a former member' }}, {{ entry.createdAt|date('j M Y') }}.</p>
+        </header>
+
+        <div class="flex flex-col gap-5 text-sm">
+            {% if done %}
+                <twig:Alert tone="success">{{ done == 'removed' ? 'The comment and the picture were removed. The visit still counts.' : 'The entry is visible again and its reports were dismissed.' }}</twig:Alert>
+            {% endif %}
+
+            <twig:Card>
+                {% if entry.originalComment %}
+                    <p class="break-words whitespace-pre-line">{{ entry.originalComment }}</p>
+                {% else %}
+                    <p class="text-muted-foreground">No comment.</p>
+                {% endif %}
+                {% if entry.originalPhoto %}
+                    <a href="{{ path('app_deaddrop_image', {filename: entry.originalPhoto}) }}" class="mt-2 block w-48" data-lightbox="Picture of the entry">
+                        <img src="{{ path('app_deaddrop_image', {filename: entry.originalPhoto}) }}" alt="Picture of the entry" class="w-full rounded-md">
+                    </a>
+                {% endif %}
+                <p class="text-muted-foreground">{{ entry.hidden ? 'Hidden from members until you decide.' : 'Visible to members.' }}</p>
+            </twig:Card>
+
+            {% if flags is not empty %}
+                <div class="flex flex-col gap-2">
+                    <p class="font-medium">{{ flags|length }} report{{ flags|length > 1 ? 's' }}</p>
+                    <ul class="flex flex-col gap-1 text-muted-foreground">
+                        {% for flag in flags %}
+                            <li>@{{ flag.reporter.username }} · {{ flag.reason.label }}{% if flag.comment %} · “{{ flag.comment }}”{% endif %}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <form method="post" action="{{ action }}" class="flex flex-wrap gap-3" data-turbo="false">
+                    <input type="hidden" name="_token" value="{{ csrf_token('moderate-' ~ entry.id) }}">
+                    <twig:Button variant="danger" size="sm" type="submit" name="decision" value="remove">Remove comment and picture</twig:Button>
+                    <twig:Button variant="secondary" size="sm" type="submit" name="decision" value="keep">Keep it</twig:Button>
+                </form>
+            {% elseif not done %}
+                <p class="text-muted-foreground">No pending report on this entry.</p>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}
+
+{% block consent %}{% endblock %}
