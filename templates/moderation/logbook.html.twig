@@ -39,8 +39,8 @@
 
             <form method="post" action="{{ action }}" class="flex gap-3">
                 <input type="hidden" name="_token" value="{{ csrf_token('moderate-' ~ entry.id) }}">
-                <twig:Button type="submit" name="decision" value="remove" variant="destructive">Remove comment and picture</twig:Button>
-                <twig:Button type="submit" name="decision" value="keep" variant="outline">Keep it</twig:Button>
+                <twig:Button variant="danger" size="sm" type="submit" name="decision" value="remove">Remove comment and picture</twig:Button>
+                <twig:Button variant="secondary" size="sm" type="submit" name="decision" value="keep">Keep it</twig:Button>
             </form>
         {% elseif not done %}
             <p class="text-muted-foreground">No pending report on this entry.</p>
