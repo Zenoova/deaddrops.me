@@ -58,6 +58,6 @@ final class RandomDropTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('main[data-deaddrop-map-random-url-value="/api/deaddrops/random"]');
-        self::assertSelectorExists('button[data-action="deaddrop-map#random"][aria-label="Open a random drop"]');
+        self::assertSelectorExists('button[data-action~="deaddrop-map#random"][aria-label="Open a random drop"]');
     }
 }
