@@ -1,0 +1,20 @@
+{%- props
+    ## array The steps, as `{label: string, href?: string}`. The last one is the current page.
+    items,
+    ## string The accessible name of the navigation.
+    label = 'Breadcrumb'
+-%}
+<nav aria-label="{{ label }}" data-slot="breadcrumb" {{ attributes.defaults({class: 'min-w-0'|tailwind_classes}) }}>
+    <ol class="m-0 flex list-none flex-wrap items-center gap-x-1.5 gap-y-0.5 p-0 text-sm text-muted-foreground">
+        {% for item in items %}
+            <li class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                {% if not loop.first %}<twig:ux:icon name="lucide:chevron-right" class="size-4 text-input" />{% endif %}
+                {% if loop.last %}
+                    <span aria-current="page" class="font-medium text-foreground">{{ item.label }}</span>
+                {% else %}
+                    <a href="{{ item.href|default('#') matches '~^(https?://|/|[#])~i' ? item.href|default('#') : '#' }}" class="rounded-full px-1.5 py-0.5 transition-colors hover:bg-muted hover:text-foreground">{{ item.label }}</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</nav>
