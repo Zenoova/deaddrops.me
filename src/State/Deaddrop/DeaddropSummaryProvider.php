@@ -72,6 +72,7 @@ final readonly class DeaddropSummaryProvider implements ProviderInterface
 
         $deaddrops = match ($operation->getName()) {
             'deaddrop_summary_in_view' => $this->inView((string) $parameters?->get('bbox')?->getValue(), $this->statusFilter->fromParameter($parameters?->get('status')?->getValue())),
+            'deaddrop_summary_by_ids' => $this->deaddropRepository->findVisibleAmong(array_map(intval(...), explode(',', (string) $parameters?->get('ids')?->getValue())), $user),
             'deaddrop_summary_search' => $this->deaddropRepository->searchByName((string) $parameters?->get('q')?->getValue()),
             'deaddrop_summary_mine' => $this->deaddropRepository->findByAuthor($user ?? throw new \LogicException(), DeaddropState::from((string) $parameters?->get('state')?->getValue())),
             'deaddrop_summary_list' => $this->inList((int) ($uriVariables['id'] ?? 0), $user),

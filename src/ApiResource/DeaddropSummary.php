@@ -48,6 +48,27 @@ use Symfony\Component\Validator\Constraints as Assert;
             ],
         ),
         new GetCollection(
+            uriTemplate: '/deaddrops/by-ids',
+            name: 'deaddrop_summary_by_ids',
+            description: 'The drops among these that the visitor may see, in this order: those of a spot of the map with several drops. At most 100.',
+            paginationEnabled: false,
+            provider: DeaddropSummaryProvider::class,
+            parameters: [
+                'ids' => new QueryParameter(
+                    schema: ['type' => 'string', 'example' => '12,15,31'],
+                    required: true,
+                    constraints: [new Assert\NotBlank(), new Assert\Regex(pattern: '/^\d{1,10}(,\d{1,10}){0,99}$/', message: 'Expected up to 100 ids, separated by commas.')],
+                ),
+                'sort' => new QueryParameter(
+                    schema: ['type' => 'string', 'enum' => DeaddropSort::VALUES],
+                    description: 'Premium. "name", "distance" (with lat and lng), "found" (most found first) or "recent".',
+                    constraints: [new Assert\Choice(choices: DeaddropSort::VALUES)],
+                ),
+                'lat' => new QueryParameter(schema: ['type' => 'number'], description: 'Position the "distance" sort measures from.', constraints: [new Assert\Range(min: -90, max: 90)]),
+                'lng' => new QueryParameter(schema: ['type' => 'number'], constraints: [new Assert\Range(min: -180, max: 180)]),
+            ],
+        ),
+        new GetCollection(
             uriTemplate: '/deaddrops/search',
             name: 'deaddrop_summary_search',
             description: 'Published drops whose name contains the query.',

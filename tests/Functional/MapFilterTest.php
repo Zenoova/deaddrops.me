@@ -59,6 +59,18 @@ final class MapFilterTest extends WebTestCase
         self::assertCount(3, $this->api('GET', $list));
     }
 
+    public function testTheDropsOfOneSpotAreListedByTheirIds(): void
+    {
+        [$working, $old] = $this->drops();
+
+        $drops = $this->api('GET', \sprintf('/api/deaddrops/by-ids?ids=%d,%d,999999', $old->getId(), $working->getId()));
+        self::assertResponseIsSuccessful();
+        self::assertSame(['Old', 'Working'], array_column($drops, 'name'));
+
+        $this->api('GET', '/api/deaddrops/by-ids?ids=1,abc');
+        self::assertResponseStatusCodeSame(422);
+    }
+
     public function testChoosingStatusesIsAPremiumFeature(): void
     {
         $this->drops();
