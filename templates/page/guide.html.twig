@@ -23,12 +23,11 @@
                 <div class="mb-6 grid gap-4 sm:grid-cols-2">
                     {% for list, title in {supplies: 'You need', tools: 'Tools'} %}
                         {% if attribute(guide, list) is defined %}
-                            <div class="rounded-xl border p-4">
-                                <h3 class="mb-2 text-sm font-medium">{{ title }}</h3>
+                            <twig:Card title="{{ title }}">
                                 <ul class="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
                                     {% for item in attribute(guide, list) %}<li>{{ item }}</li>{% endfor %}
                                 </ul>
-                            </div>
+                            </twig:Card>
                         {% endif %}
                     {% endfor %}
                 </div>
