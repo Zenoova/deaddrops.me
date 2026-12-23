@@ -10,11 +10,13 @@
     ## string The key used to remember the choice in the browser.
     storageKey = 'cookie-consent',
     ## 'fixed'|'static' Where the banner sits. With `static`, it stays in the flow of the page.
-    strategy = 'fixed'
+    strategy = 'fixed',
+    ## boolean Whether the component keeps the choice itself. Without it, give the `actions` block and your own controller.
+    managed = true
 -%}
-<section aria-label="Cookie consent" data-slot="cookie-consent" data-cookie-consent-key-value="{{ storageKey }}" {{ attributes.defaults({class: (strategy == 'fixed' ? 'fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl' : 'relative w-full max-w-xl')|tailwind_classes, 'data-controller': 'cookie-consent'}) }}>
-    <div class="grid gap-3 rounded-panel border border-border bg-popover p-5 text-sm text-popover-foreground shadow-overlay motion-safe:animate-enter" data-cookie-consent-target="banner" hidden>
-        <p class="m-0">{{ message }}</p>
+<section aria-label="Cookie consent" data-slot="cookie-consent" data-cookie-consent-key-value="{{ storageKey }}" {{ attributes.defaults({class: (strategy == 'fixed' ? 'fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl' : 'relative w-full max-w-xl')|tailwind_classes, 'data-controller': managed ? 'cookie-consent' : false}) }}>
+    <div {{ attributes.nested('banner').defaults({class: 'grid gap-3 rounded-panel border border-border bg-popover p-5 text-sm text-popover-foreground shadow-overlay motion-safe:animate-enter'|tailwind_classes}) }} data-cookie-consent-target="banner" hidden>
+        <p class="m-0">{%- block message %}{{ message }}{% endblock -%}</p>
         <div class="grid gap-3 border-t border-border pt-3" data-cookie-consent-target="preferences" hidden>
             {% for category in categories %}
                 <label class="flex items-center justify-between gap-4">
@@ -23,12 +25,14 @@
                 </label>
             {% endfor %}
         </div>
+        {%- block actions %}
         <div class="flex flex-wrap justify-end gap-2">
             <button type="button" class="me-auto rounded-full px-3 py-2 text-muted-foreground hover:text-foreground" data-action="cookie-consent#customize">Customize</button>
             <button type="button" class="rounded-control border border-border px-4 py-2 font-medium hover:bg-muted" data-action="cookie-consent#rejectAll">Reject all</button>
             <button type="button" class="rounded-control border border-border px-4 py-2 font-medium hover:bg-muted" data-action="cookie-consent#save" data-cookie-consent-target="save" hidden>Save choice</button>
             <button type="button" class="rounded-control bg-foreground px-4 py-2 font-medium text-background hover:opacity-90" data-action="cookie-consent#acceptAll">Accept all</button>
         </div>
+        {% endblock -%}
     </div>
-    <button type="button" hidden class="rounded-full border border-border bg-popover px-3 py-2 text-xs shadow-raised" data-cookie-consent-target="reopen" data-action="cookie-consent#reopen">Cookie settings</button>
+    {% if managed %}<button type="button" hidden class="rounded-full border border-border bg-popover px-3 py-2 text-xs shadow-raised" data-cookie-consent-target="reopen" data-action="cookie-consent#reopen">Cookie settings</button>{% endif %}
 </section>
