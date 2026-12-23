@@ -1,0 +1,35 @@
+{%- props
+    ## string The name of the product.
+    brand,
+    ## array The links, as `{label: string, url: string, current?: boolean}`.
+    links = [],
+    ## ?array The main call to action, as `{label: string, url: string}`.
+    cta = null,
+    ## string The URL of the home page.
+    homeUrl = '/'
+-%}
+<header data-slot="site-header" {{ attributes.defaults({class: 'w-full border-b border-border bg-background/85 backdrop-blur'|tailwind_classes}) }}>
+    <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
+        <a href="{{ homeUrl }}" class="flex items-center gap-2 font-semibold">
+            <span class="grid size-8 place-items-center rounded-xl bg-foreground text-sm text-background">{{ brand|first|upper }}</span>
+            {{ brand }}
+        </a>
+        <nav aria-label="Main" class="hidden flex-1 items-center gap-1 md:flex">
+            {% for link in links %}
+                <a href="{{ link.url }}" {% if link.current|default(false) %}aria-current="page"{% endif %} class="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground">{{ link.label }}</a>
+            {% endfor %}
+        </nav>
+        <div class="ms-auto flex items-center gap-2">
+            <twig:ThemeSwitch class="min-h-9 min-w-9 border-0 bg-transparent" />
+            {% if cta %}<twig:Button as="a" href="{{ cta.url }}" size="sm" class="hidden sm:inline-flex">{{ cta.label }}</twig:Button>{% endif %}
+            <twig:Drawer class="md:hidden">
+                <twig:Drawer:Trigger class="min-h-9 px-2.5 md:hidden" aria-label="Open menu"><twig:ux:icon name="lucide:menu" class="size-5" /></twig:Drawer:Trigger>
+                <twig:Drawer:Content title="Menu">
+                    <nav aria-label="Mobile" class="grid gap-1">
+                        {% for link in links %}<a href="{{ link.url }}" class="rounded-control px-3 py-2.5 hover:bg-muted">{{ link.label }}</a>{% endfor %}
+                    </nav>
+                </twig:Drawer:Content>
+            </twig:Drawer>
+        </div>
+    </div>
+</header>
