@@ -1,17 +1,19 @@
 {%- props
-    ## string The name of the product.
-    brand,
+    ## ?string The name of the product. Or use the `brand` block for a logo.
+    brand = null,
     ## array The columns, as `{title: string, links: array of {label, url}}`.
     columns = [],
     ## ?string A short line about the product.
     tagline = null,
     ## ?string The URL of the newsletter form.
-    newsletterUrl = null
+    newsletterUrl = null,
+    ## boolean Whether the copyright line shows.
+    legal = true
 -%}
 <footer data-slot="site-footer" {{ attributes.defaults({class: 'w-full border-t border-border'|tailwind_classes}) }}>
-    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_2fr]">
+    <div class="mx-auto grid max-w-5xl gap-10 px-4 py-10 md:grid-cols-[1.4fr_2fr]">
         <div class="grid content-start gap-3">
-            <span class="text-lg font-semibold">{{ brand }}</span>
+            {%- block brand %}<span class="text-lg font-semibold">{{ brand }}</span>{% endblock -%}
             {% if tagline %}<p class="m-0 max-w-xs text-sm text-muted-foreground">{{ tagline }}</p>{% endif %}
             {% if newsletterUrl %}
                 <form method="post" action="{{ newsletterUrl }}" class="mt-2 flex max-w-xs gap-2">
@@ -27,7 +29,11 @@
                     {% for link in column.links %}<a href="{{ link.url }}" class="text-muted-foreground hover:text-foreground">{{ link.label }}</a>{% endfor %}
                 </nav>
             {% endfor %}
+            {##- More entries, after the columns. -#}
+            {%- block content %}{% endblock -%}
         </div>
     </div>
-    <p class="mx-auto max-w-6xl border-t border-border px-5 py-4 text-xs text-muted-foreground">&copy; {{ 'now'|date('Y') }} {{ brand }}. All rights reserved.</p>
+    {% if legal %}
+        <p class="mx-auto max-w-6xl border-t border-border px-5 py-4 text-xs text-muted-foreground">&copy; {{ 'now'|date('Y') }} {{ brand }}. All rights reserved.</p>
+    {% endif %}
 </footer>
