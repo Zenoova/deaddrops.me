@@ -7,9 +7,7 @@
 {% block card_content %}
     <div class="flex flex-col gap-6">
         {% if lists is empty %}
-            <p class="rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">
-                No list yet. Create one below, or use <strong>⋯ › Add the visible drops to a list</strong> on the map.
-            </p>
+            <twig:EmptyState icon="lucide:list" title="No list yet" description="Create one below, or use ⋯ › Add the visible drops to a list on the map." />
         {% else %}
             <ul class="flex flex-col divide-y rounded-xl border text-sm">
                 {% for list in lists %}
