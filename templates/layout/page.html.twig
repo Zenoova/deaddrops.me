@@ -5,29 +5,21 @@
 #}
 {% block body %}
     <div class="flex min-h-svh flex-col">
-        <header class="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
-            <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
+        {%- set current = app.current_route -%}
+        {%- set links = [] -%}
+        {%- for link in [
+            {route: 'app_home', label: 'Map'},
+            {route: 'app_about', label: 'What is it?'},
+            {route: 'app_guide', label: 'Guide'},
+            {route: 'app_countries', label: 'Countries'},
+        ] -%}
+            {%- set links = links|merge([{label: link.label, url: path(link.route), current: current starts with link.route}]) -%}
+        {%- endfor %}
+        <twig:SiteHeader class="sticky top-0 z-20" links="{{ links }}" cta="{{ app.user ? null : {label: 'Sign up', url: path('app_register'), frame: 'modal'} }}">
+            <twig:block name="brand">
                 {{ include('layout/_logo.html.twig') }}
-                <nav class="flex items-center gap-1 text-sm" aria-label="Main">
-                    {% set current = app.current_route %}
-                    {% for link in [
-                        {route: 'app_home', label: 'Map'},
-                        {route: 'app_about', label: 'What is it?'},
-                        {route: 'app_guide', label: 'Guide'},
-                        {route: 'app_countries', label: 'Countries'},
-                    ] %}
-                        <a href="{{ path(link.route) }}" class="hidden rounded-lg px-2.5 py-1.5 font-medium transition hover:bg-muted sm:inline-block {{ current starts with link.route ? 'text-foreground' : 'text-muted-foreground' }}"{% if current starts with link.route %} aria-current="page"{% endif %}>{{ link.label }}</a>
-                    {% endfor %}
-                    <twig:Button variant="ghost" size="icon" data-controller="theme" data-action="theme#toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                        <twig:ux:icon name="lucide:moon" class="dark:hidden" />
-                        <twig:ux:icon name="lucide:sun" class="hidden dark:block" />
-                    </twig:Button>
-                    {% if not app.user %}
-                        <twig:Button size="sm" as="a" href="{{ path('app_register') }}" data-turbo-frame="modal">Sign up</twig:Button>
-                    {% endif %}
-                </nav>
-            </div>
-        </header>
+            </twig:block>
+        </twig:SiteHeader>
 
         <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:py-14">
             {% block breadcrumbs %}{% endblock %}
