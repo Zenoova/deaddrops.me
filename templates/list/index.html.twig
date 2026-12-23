@@ -28,7 +28,7 @@
         {{ form_start(form, {action: path('app_lists'), attr: {class: 'flex items-end gap-2', novalidate: 'novalidate'}}) }}
             <div class="flex-1"><twig:FormField :field="form.name" /></div>
             {{ form_rest(form) }}
-            <twig:Button type="submit"><twig:ux:icon name="lucide:plus" /> Create</twig:Button>
+            <twig:Button size="sm" type="submit"><twig:ux:icon name="lucide:plus" /> Create</twig:Button>
         {{ form_end(form) }}
     </div>
 {% endblock %}
