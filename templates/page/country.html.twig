@@ -11,7 +11,7 @@
         {{ country.working|number_format }} of them confirmed working. Open one to see its details, or explore them all on the map.
     </p>
     <div>
-        <twig:Button as="a" href="{{ path('app_home', {lat: country.latitude|round(4), lng: country.longitude|round(4), zoom: 5}) }}" size="lg"><twig:ux:icon name="lucide:map" /> See them on the map</twig:Button>
+        <twig:Button size="md" as="a" href="{{ path('app_home', {lat: country.latitude|round(4), lng: country.longitude|round(4), zoom: 5}) }}"><twig:ux:icon name="lucide:map" /> See them on the map</twig:Button>
     </div>
 {% endblock %}
 
