@@ -26,7 +26,7 @@
         {% endif %}
         <twig:FormField :field="form.newName" />
         {{ form_rest(form) }}
-        <twig:Button type="submit" size="lg" class="w-full" :disabled="count == 0">Add {{ count }} {{ count == 1 ? 'drop' : 'drops' }}</twig:Button>
+        <twig:Button size="md" type="submit" class="w-full" :disabled="count == 0">Add {{ count }} {{ count == 1 ? 'drop' : 'drops' }}</twig:Button>
     {{ form_end(form) }}
 {% endblock %}
 
