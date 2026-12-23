@@ -1,11 +1,14 @@
+{#- The card has its own "title" property: what the caller passes is read before it -#}
+{%- set heading = title|default('See the exact spot') -%}
+{%- set intro = text|default('Members get the exact position, the pictures, the hints left by the owner and the history of the drop. It is free.') -%}
 <twig:Card class="border-dashed">
     <div class="flex items-start gap-3">
         <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
             <twig:ux:icon name="lucide:lock" class="size-4" />
         </span>
         <div class="flex flex-col gap-1">
-            <p class="font-medium">{{ title|default('See the exact spot') }}</p>
-            <p class="text-sm text-muted-foreground">{{ text|default('Members get the exact position, the pictures, the hints left by the owner and the history of the drop. It is free.') }}</p>
+            <p class="font-medium">{{ heading }}</p>
+            <p class="text-sm text-muted-foreground">{{ intro }}</p>
         </div>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-2">
