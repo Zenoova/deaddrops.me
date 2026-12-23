@@ -8,7 +8,7 @@
     <div class="text-lg text-pretty text-muted-foreground">{{ howTo.intro|markdown_to_html }}</div>
     <nav class="flex flex-wrap gap-2" aria-label="On this page">
         {% for guide in howTo.guides %}
-            <twig:Button as="a" href="#{{ guide.id }}" variant="outline" size="sm">{{ guide.name }}</twig:Button>
+            <twig:Button variant="secondary" size="sm" as="a" href="#{{ guide.id }}">{{ guide.name }}</twig:Button>
         {% endfor %}
     </nav>
 {% endblock %}
