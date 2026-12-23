@@ -1,0 +1,28 @@
+{%- props
+    ## array The bars, as `{label: string, value: float}`.
+    data,
+    ## string The accessible name of the chart.
+    label,
+    ## string Text before the values.
+    prefix = '',
+    ## string Text after the values.
+    suffix = '',
+    ## int The height of the plot, in pixels.
+    height = 180
+-%}
+{%- set top = max(1, max(data|map(d => d.value))) -%}
+<figure data-slot="bar-chart" {{ attributes.defaults({class: 'm-0 grid w-full gap-2'|tailwind_classes}) }}>
+    <figcaption class="text-sm font-medium">{{ label }}</figcaption>
+    <ul class="m-0 flex list-none items-end gap-2 p-0" style="height: {{ height }}px">
+        {% for entry in data %}
+            <li class="group/bar flex h-full min-w-0 flex-1 flex-col justify-end gap-1 text-center">
+                <span class="text-xs tabular-nums text-muted-foreground group-hover/bar:text-foreground">{{ prefix }}{{ entry.value }}{{ suffix }}</span>
+                <span class="w-full rounded-t-lg rounded-b-sm bg-foreground/80 transition-[height,background-color] duration-500 ease-spring group-hover/bar:bg-signal motion-safe:animate-enter" style="height: {{ entry.value / top * (height - 24) }}px; animation-delay: {{ loop.index0 * 40 }}ms"></span>
+            </li>
+        {% endfor %}
+    </ul>
+    <ul aria-hidden="true" class="m-0 flex list-none gap-2 border-t border-border p-0 pt-1">
+        {% for entry in data %}<li class="min-w-0 flex-1 truncate text-center text-xs text-muted-foreground">{{ entry.label }}</li>{% endfor %}
+    </ul>
+    <table class="sr-only"><tbody>{% for entry in data %}<tr><th>{{ entry.label }}</th><td>{{ prefix }}{{ entry.value }}{{ suffix }}</td></tr>{% endfor %}</tbody></table>
+</figure>
