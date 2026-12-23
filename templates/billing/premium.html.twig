@@ -28,7 +28,7 @@
                     {% elseif subscription.provider.value == 'manual' %}Offered by deaddrops.me.{% endif %}
                 </p>
                 {% if subscription.provider.value == 'web' %}
-                    <twig:Button as="a" variant="outline" href="#" hidden data-revenuecat-target="manage" target="_blank" rel="noopener">Manage or cancel</twig:Button>
+                    <twig:Button variant="secondary" size="sm" as="a" href="#" hidden data-revenuecat-target="manage" target="_blank" rel="noopener">Manage or cancel</twig:Button>
                     <template data-revenuecat-target="template"><span></span></template>
                     <div data-revenuecat-target="packages" hidden></div>
                     <p data-revenuecat-target="status" role="status" hidden class="text-sm text-muted-foreground"></p>
@@ -54,8 +54,8 @@
             </section>
         {% else %}
             <div class="flex flex-col gap-2">
-                <twig:Button as="a" href="{{ path('app_register') }}" data-turbo-frame="modal" size="lg" class="w-full">Create a free account to subscribe</twig:Button>
-                <twig:Button as="a" href="{{ path('app_login') }}" data-turbo-frame="modal" variant="ghost" class="w-full">I already have an account</twig:Button>
+                <twig:Button size="md" as="a" href="{{ path('app_register') }}" data-turbo-frame="modal" class="w-full">Create a free account to subscribe</twig:Button>
+                <twig:Button variant="ghost" size="sm" as="a" href="{{ path('app_login') }}" data-turbo-frame="modal" class="w-full">I already have an account</twig:Button>
             </div>
         {% endif %}
     </div>
