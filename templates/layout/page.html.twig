@@ -23,7 +23,7 @@
                         <twig:ux:icon name="lucide:sun" class="hidden dark:block" />
                     </twig:Button>
                     {% if not app.user %}
-                        <twig:Button as="a" href="{{ path('app_register') }}" size="sm" data-turbo-frame="modal">Sign up</twig:Button>
+                        <twig:Button size="sm" as="a" href="{{ path('app_register') }}" data-turbo-frame="modal">Sign up</twig:Button>
                     {% endif %}
                 </nav>
             </div>
