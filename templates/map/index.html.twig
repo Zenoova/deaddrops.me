@@ -215,13 +215,15 @@
             </twig:Button>
         </div>
 
-        <twig:Sheet id="deaddrop" side="left" data-deaddrop-map-target="sheet">
+        <twig:Drawer>
             {#
                 Left side panel from "sm" up; below, a bottom sheet (max-sm: classes) that leaves the top of the map visible.
+                Not modal: the map stays usable beside it.
             #}
-            <twig:Sheet:Content
-                class="w-full gap-0 p-0 sm:max-w-md max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:h-auto max-sm:max-h-[70svh] max-sm:rounded-t-2xl max-sm:border-r-0 max-sm:border-t max-sm:translate-x-0 max-sm:translate-y-full max-sm:open:translate-y-0 max-sm:starting:open:translate-x-0 max-sm:starting:open:translate-y-full max-sm:data-closing:translate-x-0 max-sm:data-closing:translate-y-full"
-                closedby="closerequest"
+            <twig:Drawer:Content
+                side="left"
+                inline
+                class="fixed inset-y-0 left-0 z-50 w-full flex-col rounded-none text-sm open:flex sm:w-[28rem] sm:rounded-r-[1.625rem] max-sm:top-auto max-sm:h-auto max-sm:max-h-[70svh] max-sm:w-full max-sm:max-w-none max-sm:rounded-t-2xl max-sm:translate-x-0 max-sm:translate-y-full max-sm:open:translate-y-0 max-sm:starting:open:translate-x-0 max-sm:starting:open:translate-y-full"
                 data-deaddrop-map-target="dialog"
             >
                 <div class="flex shrink-0 cursor-grab touch-none justify-center pt-2 pb-1 sm:hidden" data-deaddrop-map-target="handle" data-action="pointerdown->deaddrop-map#dragStart" aria-hidden="true">
@@ -233,14 +235,12 @@
                 {% else %}
                     <turbo-frame id="drawer" data-deaddrop-map-target="frame" class="flex min-h-0 flex-1 flex-col" aria-busy="true">
                         <div class="flex flex-col gap-3 p-4">
-                            <twig:Skeleton class="h-5 w-24" />
-                            <twig:Skeleton class="h-7 w-3/4" />
-                            <twig:Skeleton class="h-4 w-1/2" />
+                            <twig:Skeleton lines="3" />
                         </div>
                     </turbo-frame>
                 {% endif %}
-            </twig:Sheet:Content>
-        </twig:Sheet>
+            </twig:Drawer:Content>
+        </twig:Drawer>
     </main>
 
     {{ include('layout/_modal.html.twig') }}
