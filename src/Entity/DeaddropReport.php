@@ -109,6 +109,27 @@ class DeaddropReport
     }
 
     /**
+     * What its author changes afterwards. The day is kept when none is given.
+     */
+    public function edit(LogType $type, ?string $comment, ?\DateTimeImmutable $visitedOn = null): void
+    {
+        $this->type = $type;
+        $this->comment = $comment;
+        if (null !== $visitedOn) {
+            $this->visitedOn = $visitedOn->setTime(0, 0);
+        }
+    }
+
+    /**
+     * When what this entry says of the drop dates from: now for a visit written down the same day, the day of an older
+     * visit.
+     */
+    public function getStatusDate(): \DateTimeImmutable
+    {
+        return $this->visitedOn == $this->createdAt->setTime(0, 0) ? $this->createdAt : $this->visitedOn;
+    }
+
+    /**
      * The picture, unless it was hidden by moderation.
      */
     public function getPhoto(): ?string

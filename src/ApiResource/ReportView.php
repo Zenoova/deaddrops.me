@@ -4,6 +4,7 @@ namespace App\ApiResource;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
@@ -11,7 +12,9 @@ use App\Enum\DeaddropStatus;
 use App\Enum\LogType;
 use App\Security\DeaddropVoter;
 use App\State\CreateReportProcessor;
+use App\State\DeleteReportProcessor;
 use App\State\ReportCollectionProvider;
+use App\State\UpdateReportProcessor;
 use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
@@ -41,6 +44,25 @@ use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
             input: ReportInput::class,
             read: false,
             processor: CreateReportProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/reports/{id}',
+            status: 200,
+            requirements: ['id' => '\d+'],
+            description: 'Changes your entry: send it whole, a missing comment is cleared. The picture stays, unless a new "photo" or "removePhoto" is sent.',
+            inputFormats: ['json' => ['application/json'], 'jsonld' => ['application/ld+json'], 'multipart' => ['multipart/form-data']],
+            security: 'is_granted("ROLE_USER")',
+            input: ReportInput::class,
+            read: false,
+            processor: UpdateReportProcessor::class,
+        ),
+        new Delete(
+            uriTemplate: '/reports/{id}',
+            requirements: ['id' => '\d+'],
+            description: 'Removes your entry and its picture.',
+            security: 'is_granted("ROLE_USER")',
+            read: false,
+            processor: DeleteReportProcessor::class,
         ),
     ],
 )]

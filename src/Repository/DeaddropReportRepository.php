@@ -49,6 +49,24 @@ class DeaddropReportRepository extends ServiceEntityRepository
     }
 
     /**
+     * The entry that says the latest status of a drop: any but a note.
+     */
+    public function findLatestStatusEntry(Deaddrop $deaddrop): ?DeaddropReport
+    {
+        return $this->createQueryBuilder('r')
+            ->where('r.deaddrop = :deaddrop')
+            ->andWhere('r.type != :note')
+            ->setParameter('deaddrop', $deaddrop)
+            ->setParameter('note', LogType::Note)
+            ->orderBy('r.visitedOn', 'DESC')
+            ->addOrderBy('r.createdAt', 'DESC')
+            ->addOrderBy('r.id', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    /**
      * Where a member stands on drops: "found" when they found it once, otherwise "not_found" when they looked for it
      * in vain. Drops they never logged are left out.
      *

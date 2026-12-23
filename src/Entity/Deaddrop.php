@@ -229,6 +229,18 @@ class Deaddrop
         return $this;
     }
 
+    /**
+     * Forgets a status that no logbook entry backs any more: the drop is presumed working, and the next
+     * synchronization with its source tells it again.
+     */
+    public function resetStatus(): static
+    {
+        $this->status = DeaddropStatus::Working;
+        $this->statusUpdatedAt = null;
+
+        return $this;
+    }
+
     public function getStatusUpdatedAt(): ?\DateTimeImmutable
     {
         return $this->statusUpdatedAt;

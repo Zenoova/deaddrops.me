@@ -7,7 +7,7 @@ use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A new entry of the logbook of a drop.
+ * An entry of the logbook of a drop, when written or changed.
  */
 final class ReportInput
 {
@@ -30,4 +30,8 @@ final class ReportInput
     /** Multipart only: a picture of the visit. */
     #[Assert\Image(maxSize: '8M', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic'], maxPixels: 40_000_000, detectCorrupted: true)]
     public ?File $photo = null;
+
+    /** When changing an entry: "1" takes its picture away. */
+    #[Assert\Choice(choices: ['1'])]
+    public ?string $removePhoto = null;
 }
