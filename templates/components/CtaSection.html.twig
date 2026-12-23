@@ -1,0 +1,18 @@
+{%- props
+    ## string The headline.
+    title,
+    ## ?string The text under it.
+    description = null,
+    ## array The action, as `{label: string, url: string}`.
+    action,
+    ## ?string A reassuring line under the button.
+    note = null
+-%}
+<section data-slot="cta-section" {{ attributes.defaults({class: 'w-full px-5 py-16'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-4xl justify-items-center gap-4 rounded-[2.125rem] bg-foreground px-8 py-14 text-center text-background">
+        <h2 class="m-0 text-3xl font-semibold tracking-tight text-balance">{{ title }}</h2>
+        {% if description %}<p class="m-0 max-w-xl opacity-75">{{ description }}</p>{% endif %}
+        <twig:Button as="a" href="{{ action.url }}" variant="secondary" size="lg" class="mt-2">{{ action.label }}</twig:Button>
+        {% if note %}<p class="m-0 text-xs opacity-60">{{ note }}</p>{% endif %}
+    </div>
+</section>

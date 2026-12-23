@@ -1,7 +1,7 @@
 {%- props
     ## 'primary'|'secondary'|'ghost'|'danger' The visual style variant.
     variant = 'primary',
-    ## 'sm'|'md'|'lg'|'icon'|'icon-sm' The button size. The `icon` sizes are square.
+    ## 'sm'|'md'|'lg' The button size.
     size = 'md',
     ## boolean Shows a spinner over the label and ignores presses. The button stays focusable.
     loading = false,
@@ -21,8 +21,6 @@
             sm: 'min-h-9 px-3',
             md: 'min-h-11 px-4',
             lg: 'min-h-[3.125rem] px-5',
-            icon: 'size-9 px-0',
-            'icon-sm': 'size-8 px-0',
         },
     },
 ) -%}
@@ -39,7 +37,7 @@
     <span aria-hidden="true" class="absolute inset-0 hidden place-items-center group-aria-busy/button:grid">
         <span class="size-4 animate-spin rounded-full border-[1.5px] border-current border-r-transparent motion-reduce:animate-none"></span>
     </span>
-    <span {{ attributes.nested('label').defaults({class: 'inline-flex items-center justify-center gap-2 whitespace-nowrap transition-opacity duration-150 group-aria-busy/button:opacity-0'|tailwind_classes}) }} data-button-target="label">
+    <span class="inline-flex items-center justify-center gap-2 whitespace-nowrap transition-opacity duration-150 group-aria-busy/button:opacity-0" data-button-target="label">
         {##- The button label and/or icon. -#}
         {%- block content %}{% endblock -%}
     </span>
